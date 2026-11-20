@@ -1,16 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar05.html</loc>
-    <lastmod>2026-11-06T09:32:00.387Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar06.html</loc>
+    <lastmod>2026-10-10T18:18:47.341Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar03.html</loc>
-    <lastmod>2026-11-06T09:31:59.704Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar04.html</loc>
+    <lastmod>2026-11-06T09:32:00.030Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar01.html</loc>
-    <lastmod>2026-11-06T09:31:58.973Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar02.html</loc>
+    <lastmod>2026-11-06T09:31:59.372Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/curs/curs06.html</loc>
+    <lastmod>2026-11-06T08:02:08.161Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/curs/curs04.html</loc>
@@ -25,20 +29,24 @@
     <lastmod>2026-10-05T04:27:31.311Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/04-medie-varianta.html</loc>
-    <lastmod>2026-11-06T09:31:57.321Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/05-va-continue.html</loc>
+    <lastmod>2026-11-06T09:31:57.631Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/02-conditionare-independenta.html</loc>
-    <lastmod>2026-10-10T18:18:39.366Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/03-va-discrete.html</loc>
+    <lastmod>2026-10-10T18:18:39.805Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator/index.html</loc>
-    <lastmod>2026-11-06T09:58:31.114Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/01-evenimente-numarare-R.html</loc>
+    <lastmod>2026-11-06T09:31:57.001Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/curs/index.html</loc>
-    <lastmod>2026-11-06T09:58:31.109Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/index.html</loc>
+    <lastmod>2026-10-05T04:27:31.240Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/curs/06-vectori-aleatori.html</loc>
+    <lastmod>2026-11-06T07:33:37.835Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/curs/04-va-continue.html</loc>
@@ -149,20 +157,24 @@
     <lastmod>2026-11-06T07:33:37.491Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/index.html</loc>
-    <lastmod>2026-10-05T04:27:31.240Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/curs/index.html</loc>
+    <lastmod>2026-11-20T10:08:41.387Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/01-evenimente-numarare-R.html</loc>
-    <lastmod>2026-11-06T09:31:57.001Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator/index.html</loc>
+    <lastmod>2026-11-20T10:08:41.394Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/03-va-discrete.html</loc>
-    <lastmod>2026-10-10T18:18:39.805Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/02-conditionare-independenta.html</loc>
+    <lastmod>2026-10-10T18:18:39.366Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/05-va-continue.html</loc>
-    <lastmod>2026-11-06T09:31:57.631Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/04-medie-varianta.html</loc>
+    <lastmod>2026-11-06T09:31:57.321Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/laborator_nosols/06-vectori-aleatori.html</loc>
+    <lastmod>2026-10-10T18:18:41.074Z</lastmod>
   </url>
   <url>
     <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/curs/curs01.html</loc>
@@ -177,11 +189,15 @@
     <lastmod>2026-11-06T08:02:07.768Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar02.html</loc>
-    <lastmod>2026-11-06T09:31:59.372Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar01.html</loc>
+    <lastmod>2026-11-06T09:31:58.973Z</lastmod>
   </url>
   <url>
-    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar04.html</loc>
-    <lastmod>2026-11-06T09:32:00.030Z</lastmod>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar03.html</loc>
+    <lastmod>2026-11-06T09:31:59.704Z</lastmod>
+  </url>
+  <url>
+    <loc>https://AlexAmarioarei.github.io/curs-ps-fmi/slides/laborator_nosols/seminar05.html</loc>
+    <lastmod>2026-11-06T09:32:00.387Z</lastmod>
   </url>
 </urlset>

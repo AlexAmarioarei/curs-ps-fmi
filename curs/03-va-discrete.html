@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a48f3a5c7f410fc94a8fd1d60fc997bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -296,6 +296,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
  <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -330,6 +334,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
  <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -427,6 +435,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/05-repartitii-continue.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">5. Repartiții continue remarcabile și transformări</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </div>
 </li>
       </ul>
@@ -2016,7 +2030,7 @@ Observație
 Observație
 </div>
 <div class="curs-box-body">
-<p>Cantitatea <span class="math inline">\(\E\big[(X-\E[X])(Y-\E[Y])\big]=\E[XY]-\E[X]\E[Y]\)</span> se numește <strong>covarianța</strong> lui <span class="math inline">\(X\)</span> și <span class="math inline">\(Y\)</span>, notată <span class="math inline">\(\Cov(X,Y)\)</span>; ea va fi studiată pe larg în Cursul 6, dedicat vectorilor aleatori. Prin inducție, pentru variabilele <span class="math inline">\(X_1,\ldots,X_n\)</span>, <span class="math display">\[
+<p>Cantitatea <span class="math inline">\(\E\big[(X-\E[X])(Y-\E[Y])\big]=\E[XY]-\E[X]\E[Y]\)</span> se numește <strong>covarianța</strong> lui <span class="math inline">\(X\)</span> și <span class="math inline">\(Y\)</span>, notată <span class="math inline">\(\Cov(X,Y)\)</span>; ea va fi studiată pe larg în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>, dedicat vectorilor aleatori. Prin inducție, pentru variabilele <span class="math inline">\(X_1,\ldots,X_n\)</span>, <span class="math display">\[
 \Var\Big(\sum_{i=1}^n X_i\Big)=\sum_{i=1}^n\Var(X_i)+2\sum_{1\le i&lt;j\le n}\E\big[(X_i-\E[X_i])(X_j-\E[X_j])\big],
 \]</span> iar dacă variabilele sunt independente, <span class="math inline">\(\Var(X_1+\cdots+X_n)=\Var(X_1)+\cdots+\Var(X_n)\)</span>. De asemenea, pentru <span class="math inline">\(X\indep Y\)</span>, <span class="math inline">\(\Var(X-Y)=\Var(X)+\Var(-Y)=\Var(X)+\Var(Y)\)</span> (varianțele se <strong>adună</strong> și în cazul diferenței!).</p>
 </div>
@@ -2261,7 +2275,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> În <a href="04-va-continue.html" class="curs-ref">Cursul 4</a> înlocuim funcția de masă cu <strong>densitatea de repartiție</strong> și sumele cu integrale: definițiile mediei și varianței și proprietățile lor se păstrează. Repartițiile continue uzuale (uniformă, exponențială, normală) sunt studiate în <a href="05-repartitii-continue.html" class="curs-ref">Cursul 5</a>, repartiția comună a mai multor variabile și covarianța în Cursul 6, iar comportarea sumelor de variabile independente (Legea Numerelor Mari, Teorema Limită Centrală) în Cursul 7.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> În <a href="04-va-continue.html" class="curs-ref">Cursul 4</a> înlocuim funcția de masă cu <strong>densitatea de repartiție</strong> și sumele cu integrale: definițiile mediei și varianței și proprietățile lor se păstrează. Repartițiile continue uzuale (uniformă, exponențială, normală) sunt studiate în <a href="05-repartitii-continue.html" class="curs-ref">Cursul 5</a>, repartiția comună a mai multor variabile și covarianța în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>, iar comportarea sumelor de variabile independente (Legea Numerelor Mari, Teorema Limită Centrală) în Cursul 7.</p>
 </section>
 </section>
 <section id="sec-k03-exercitii" class="level1" data-number="10">
@@ -2356,7 +2370,7 @@ X\sim\begin{pmatrix}-1&amp;0&amp;2&amp;3\\0.25&amp;0.15&amp;0.4&amp;0.2\end{pmat
 <p>Sumând probabilitățile cazurilor cu aceeași valoare, <span class="math display">\[
 N_1\sim\begin{pmatrix}1&amp;2&amp;3\\ \frac{4}{10}&amp;\frac{3}{10}&amp;\frac{3}{10}\end{pmatrix},\qquad
 N_2\sim\begin{pmatrix}0&amp;1&amp;2&amp;3\\ \frac{1}{10}&amp;\frac{4}{10}&amp;\frac{3}{10}&amp;\frac{2}{10}\end{pmatrix}.
-\]</span> Mediile sunt <span class="math inline">\(\E[N_1]=\frac{4+6+9}{10}=1.9\)</span> și <span class="math inline">\(\E[N_2]=\frac{0+4+6+6}{10}=1.6\)</span>, deci numărul mediu total de teste este <span class="math inline">\(\E[N_1+N_2]=3.5\)</span>. (Repartiția comună a perechii <span class="math inline">\((N_1,N_2)\)</span> va fi studiată în Cursul 6.)</p>
+\]</span> Mediile sunt <span class="math inline">\(\E[N_1]=\frac{4+6+9}{10}=1.9\)</span> și <span class="math inline">\(\E[N_2]=\frac{0+4+6+6}{10}=1.6\)</span>, deci numărul mediu total de teste este <span class="math inline">\(\E[N_1+N_2]=3.5\)</span>. (Repartiția comună a perechii <span class="math inline">\((N_1,N_2)\)</span> va fi studiată în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>.)</p>
 </div>
 </details>
 </div>

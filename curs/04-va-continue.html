@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -98,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a48f3a5c7f410fc94a8fd1d60fc997bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -294,6 +294,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
  <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -328,6 +332,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
  <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -425,6 +433,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/05-repartitii-continue.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">5. Repartiții continue remarcabile și transformări</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </div>
 </li>
       </ul>
@@ -1208,7 +1222,7 @@ Atenție!
 </div>
 </div>
 <div class="curs-proof">
-<p><em>Demonstrație.</em> Demonstrăm proprietățile care implică o singură variabilă continuă <span class="math inline">\(X\)</span>, cu densitatea <span class="math inline">\(f\)</span>. ii) Dacă <span class="math inline">\(X\ge0\)</span>, putem lua <span class="math inline">\(f=0\)</span> pe <span class="math inline">\((-\infty,0)\)</span>, deci <span class="math inline">\(\E[X]=\int_0^\infty xf(x)\dd x\ge0\)</span>. Cazul particular al lui iv) în care <span class="math inline">\(Y=1\)</span> este constantă se obține din (<a href="#eq-k04-lotus" class="quarto-xref">5</a>): <span class="math inline">\(\E[aX+b]=\int(ax+b)f(x)\dd x=a\int xf(x)\dd x+b\int f(x)\dd x=a\E[X]+b.\)</span> Atunci <span class="math inline">\(\Var(aX+b)=\E\big[(aX+b-a\E[X]-b)^2\big]=a^2\E\big[(X-\E[X])^2\big]=a^2\Var(X)\)</span>, adică vi), iar v) este evidentă deoarece integrandul <span class="math inline">\((x-\E[X])^2f(x)\)</span> este nenegativ. Proprietățile care implică două variabile (iv în general, vii, viii) necesită repartiția comună a vectorului <span class="math inline">\((X,Y)\)</span> și vor fi demonstrate în Cursul 6.<span class="curs-qed">■</span></p>
+<p><em>Demonstrație.</em> Demonstrăm proprietățile care implică o singură variabilă continuă <span class="math inline">\(X\)</span>, cu densitatea <span class="math inline">\(f\)</span>. ii) Dacă <span class="math inline">\(X\ge0\)</span>, putem lua <span class="math inline">\(f=0\)</span> pe <span class="math inline">\((-\infty,0)\)</span>, deci <span class="math inline">\(\E[X]=\int_0^\infty xf(x)\dd x\ge0\)</span>. Cazul particular al lui iv) în care <span class="math inline">\(Y=1\)</span> este constantă se obține din (<a href="#eq-k04-lotus" class="quarto-xref">5</a>): <span class="math inline">\(\E[aX+b]=\int(ax+b)f(x)\dd x=a\int xf(x)\dd x+b\int f(x)\dd x=a\E[X]+b.\)</span> Atunci <span class="math inline">\(\Var(aX+b)=\E\big[(aX+b-a\E[X]-b)^2\big]=a^2\E\big[(X-\E[X])^2\big]=a^2\Var(X)\)</span>, adică vi), iar v) este evidentă deoarece integrandul <span class="math inline">\((x-\E[X])^2f(x)\)</span> este nenegativ. Proprietățile care implică două variabile (iv în general, vii, viii) necesită repartiția comună a vectorului <span class="math inline">\((X,Y)\)</span> și vor fi demonstrate în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>.<span class="curs-qed">■</span></p>
 </div>
 <p>Din vi) rezultă că, dacă <span class="math inline">\(\sigma_X&gt;0\)</span>, variabila <strong>standardizată</strong> <span class="math display">\[
 Z=\frac{X-\E[X]}{\sigma_X}
@@ -1267,7 +1281,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> În <a href="05-repartitii-continue.html" class="curs-ref">Cursul 5</a> aplicăm cadrul de astăzi repartițiilor continue uzuale (uniformă, exponențială, normală, Gamma) și învățăm să determinăm repartiția unei funcții <span class="math inline">\(g(X)\)</span> de o variabilă continuă. Repartiția comună a două variabile continue, independența și media condiționată sunt subiectul Cursul 6.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> În <a href="05-repartitii-continue.html" class="curs-ref">Cursul 5</a> aplicăm cadrul de astăzi repartițiilor continue uzuale (uniformă, exponențială, normală, Gamma) și învățăm să determinăm repartiția unei funcții <span class="math inline">\(g(X)\)</span> de o variabilă continuă. Repartiția comună a două variabile continue, independența și media condiționată sunt subiectul <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>.</p>
 </section>
 </section>
 <section id="sec-k04-exercitii" class="level1" data-number="8">

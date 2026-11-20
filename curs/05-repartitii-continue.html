@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../curs/06-vectori-aleatori.html" rel="next">
 <link href="../curs/04-va-continue.html" rel="prev">
 <link href="../images/ps_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -97,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a48f3a5c7f410fc94a8fd1d60fc997bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -293,6 +294,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
  <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -327,6 +332,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
  <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -424,6 +433,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/05-repartitii-continue.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">5. Repartiții continue remarcabile și transformări</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </div>
 </li>
       </ul>
@@ -1366,7 +1381,7 @@ Atenție!
 <span class="curs-box-label">Exemplul 8</span> <span class="curs-box-name">(Suma a două variabile uniforme independente)</span>
 </div>
 <div class="curs-box-body">
-<p>Fie <span class="math inline">\(U_1,U_2\sim\Unif(0,1)\)</span> independente și <span class="math inline">\(S_2=U_1+U_2\in[0,2]\)</span>. Perechea <span class="math inline">\((U_1,U_2)\)</span> este un punct ales la întâmplare în pătratul <span class="math inline">\([0,1]^2\)</span>, astfel încât probabilitatea unui eveniment este aria regiunii corespunzătoare din pătrat (justificarea riguroasă va fi dată în Cursul 6). Pentru <span class="math inline">\(0\le s\le1\)</span>, regiunea <span class="math inline">\(\{u_1+u_2\le s\}\)</span> este un triunghi dreptunghic cu ambele catete de lungime <span class="math inline">\(s\)</span>; pentru <span class="math inline">\(1&lt;s\le2\)</span>, complementara ei este un astfel de triunghi, cu catetele de lungime <span class="math inline">\(2-s\)</span>. Deci <span class="math display">\[
+<p>Fie <span class="math inline">\(U_1,U_2\sim\Unif(0,1)\)</span> independente și <span class="math inline">\(S_2=U_1+U_2\in[0,2]\)</span>. Perechea <span class="math inline">\((U_1,U_2)\)</span> este un punct ales la întâmplare în pătratul <span class="math inline">\([0,1]^2\)</span>, astfel încât probabilitatea unui eveniment este aria regiunii corespunzătoare din pătrat (justificarea riguroasă va fi dată în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>). Pentru <span class="math inline">\(0\le s\le1\)</span>, regiunea <span class="math inline">\(\{u_1+u_2\le s\}\)</span> este un triunghi dreptunghic cu ambele catete de lungime <span class="math inline">\(s\)</span>; pentru <span class="math inline">\(1&lt;s\le2\)</span>, complementara ei este un astfel de triunghi, cu catetele de lungime <span class="math inline">\(2-s\)</span>. Deci <span class="math display">\[
 F_{S_2}(s)=\begin{cases}\dfrac{s^2}{2}, &amp; 0\le s\le1,\\[2mm] 1-\dfrac{(2-s)^2}{2}, &amp; 1&lt;s\le2,\end{cases}
 \qquad
 f_{S_2}(s)=F_{S_2}'(s)=\begin{cases}s, &amp; 0\le s\le1,\\[1mm] 2-s, &amp; 1&lt;s\le2.\end{cases}
@@ -1501,7 +1516,7 @@ f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\,x^{\alpha-1}e^{-\lambda x},\qquad x&
 <p>Cazuri particulare importante:</p>
 <ul>
 <li>pentru <span class="math inline">\(\alpha=1\)</span> obținem <span class="math inline">\(\GammaD(1,\lambda)=\Exp(\lambda)\)</span>;</li>
-<li>pentru <span class="math inline">\(\alpha=n\in\N\)</span>, repartiția <span class="math inline">\(\GammaD(n,\lambda)\)</span> (numită și repartiția Erlang) este repartiția sumei a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span>, adică a timpului de așteptare până la al <span class="math inline">\(n\)</span>-lea eveniment într-un proces Poisson de rată <span class="math inline">\(\lambda\)</span> (vom demonstra acest fapt în Cursul 6);</li>
+<li>pentru <span class="math inline">\(\alpha=n\in\N\)</span>, repartiția <span class="math inline">\(\GammaD(n,\lambda)\)</span> (numită și repartiția Erlang) este repartiția sumei a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span>, adică a timpului de așteptare până la al <span class="math inline">\(n\)</span>-lea eveniment într-un proces Poisson de rată <span class="math inline">\(\lambda\)</span> (vom demonstra acest fapt în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>);</li>
 <li>pentru <span class="math inline">\(\alpha=n/2\)</span> și <span class="math inline">\(\lambda=1/2\)</span> obținem <strong>repartiția hi-pătrat</strong> cu <span class="math inline">\(n\)</span> grade de libertate, <span class="math inline">\(\chisq{n}=\GammaD(n/2,1/2)\)</span>, fundamentală în statistică (Cursul 8).</li>
 </ul>
 </section>
@@ -1624,7 +1639,7 @@ f_Y(y)=f_X\big(g^{-1}(y)\big)\,\Big|\frac{\dd}{\dd y}g^{-1}(y)\Big|,\qquad y\in 
 <p><em>Cazul <span class="math inline">\(g\)</span> strict crescătoare.</em> Atunci <span class="math inline">\(h\)</span> este crescătoare și, pentru <span class="math inline">\(y\in g(I)\)</span>, <span class="math inline">\(F_Y(y)=\PP(g(X)\le y)=\PP(X\le h(y))=F_X(h(y))\)</span>. Derivând funcția compusă, <span class="math inline">\(f_Y(y)=f_X(h(y))\,h'(y)\)</span>, iar <span class="math inline">\(h'(y)&gt;0\)</span>, deci <span class="math inline">\(h'(y)=|h'(y)|\)</span>.</p>
 <p><em>Cazul <span class="math inline">\(g\)</span> strict descrescătoare.</em> Aplicarea lui <span class="math inline">\(h\)</span> (descrescătoare) inversează inegalitatea: <span class="math inline">\(F_Y(y)=\PP(g(X)\le y)=\PP(X\ge h(y))=1-F_X(h(y))\)</span>, căci <span class="math inline">\(\PP(X=h(y))=0\)</span>. Derivând, <span class="math inline">\(f_Y(y)=-f_X(h(y))\,h'(y)=f_X(h(y))\,|h'(y)|\)</span>, deoarece acum <span class="math inline">\(h'(y)&lt;0\)</span>.<span class="curs-qed">■</span></p>
 </div>
-<p>Factorul <span class="math inline">\(|\frac{\dd}{\dd y}g^{-1}(y)|=1/|g'(x)|\)</span> (cu <span class="math inline">\(x=g^{-1}(y)\)</span>) are o interpretare simplă: probabilitatea <span class="math inline">\(f_X(x)\dd x\)</span> a unui interval mic din jurul lui <span class="math inline">\(x\)</span> se regăsește în intervalul din jurul lui <span class="math inline">\(y=g(x)\)</span>, de lungime <span class="math inline">\(|g'(x)|\dd x\)</span>; densitatea (probabilitate pe unitatea de lungime) se împarte deci la <span class="math inline">\(|g'(x)|\)</span>. Formula (<a href="#eq-k05-schimbare" class="quarto-xref">5</a>) este cazul unidimensional al Teoremei <a href="#box-thm-k05-jacobian" class="curs-ref">13</a>; varianta ei multidimensională va fi folosită pentru vectori aleatori în Cursul 6.</p>
+<p>Factorul <span class="math inline">\(|\frac{\dd}{\dd y}g^{-1}(y)|=1/|g'(x)|\)</span> (cu <span class="math inline">\(x=g^{-1}(y)\)</span>) are o interpretare simplă: probabilitatea <span class="math inline">\(f_X(x)\dd x\)</span> a unui interval mic din jurul lui <span class="math inline">\(x\)</span> se regăsește în intervalul din jurul lui <span class="math inline">\(y=g(x)\)</span>, de lungime <span class="math inline">\(|g'(x)|\dd x\)</span>; densitatea (probabilitate pe unitatea de lungime) se împarte deci la <span class="math inline">\(|g'(x)|\)</span>. Formula (<a href="#eq-k05-schimbare" class="quarto-xref">5</a>) este cazul unidimensional al Teoremei <a href="#box-thm-k05-jacobian" class="curs-ref">13</a>; varianta ei multidimensională va fi folosită pentru vectori aleatori în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>.</p>
 <div id="box-cor-k05-afin" class="curs-box corolar">
 <div class="curs-box-title">
 <span class="curs-box-label">Corolarul 27</span> <span class="curs-box-name">(Transformări afine)</span>
@@ -1916,7 +1931,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În Cursul 6 trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din Cursul 7 explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În Cursul 8, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a> trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din Cursul 7 explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În Cursul 8, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
 </section>
 <section id="sec-k05-exercitii" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Exerciții rezolvate</h1>
@@ -2644,6 +2659,9 @@ Chan, Stanley H. 2021. <em>Introduction to Probability for Data Science</em>. Mi
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../curs/06-vectori-aleatori.html" class="pagination-link" aria-label="6. Vectori aleatori: repartiții comune, covarianță și medie condiționată">
+        <span class="nav-page-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

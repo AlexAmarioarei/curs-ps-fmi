@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.10.19">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../laborator_nosols/06-vectori-aleatori.html" rel="next">
 <link href="../laborator_nosols/04-medie-varianta.html" rel="prev">
 <link href="../images/ps_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -97,7 +98,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-a48f3a5c7f410fc94a8fd1d60fc997bd.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
@@ -293,6 +294,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
  <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -327,6 +332,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
  <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -424,6 +433,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../laborator_nosols/05-va-continue.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">5. Variabile aleatoare continue și repartiții uzuale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </div>
 </li>
       </ul>
@@ -859,7 +874,7 @@ Răspunsuri
 <li><p><span class="math inline">\(\E[E]=0\)</span>, <span class="math inline">\(\mathrm{SD}(E)=\frac{1}{\sqrt{12}}\approx0.2887\)</span> s, <span class="math inline">\(\E[|E|]=0.25\)</span> s.</p></li>
 <li><p><span class="math inline">\(\PP(E&gt;0.3\mid E&gt;0)=0.4\)</span>; știind că <span class="math inline">\(E&gt;0\)</span>, <span class="math inline">\(E\)</span> are repartiția <span class="math inline">\(\Unif(0,\,0.5)\)</span>.</p></li>
 <li><p><span class="math inline">\(\E[D]=0\)</span>, <span class="math inline">\(\Var(D)=\frac16\)</span>, <span class="math inline">\(\mathrm{SD}(D)=\frac{1}{\sqrt6}\approx0.408\)</span> s.</p></li>
-<li><p>Frecvențele simulate sunt apropiate de <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.2\)</span> și <span class="math inline">\(0.4\)</span>, iar media, abaterea standard și eroarea absolută medie de <span class="math inline">\(0\)</span>, <span class="math inline">\(0.2887\)</span> și <span class="math inline">\(0.25\)</span>; pentru <span class="math inline">\(D\)</span>: media <span class="math inline">\(\approx0\)</span>, abaterea standard <span class="math inline">\(\approx0.408\)</span> și <span class="math inline">\(\PP(|D|&gt;0.5)\approx0.25\)</span>. Histograma lui <span class="math inline">\(D\)</span> nu este plată, ci are formă de triunghi (densitatea <span class="math inline">\(1-|d|\)</span> pe <span class="math inline">\((-1,1)\)</span>, obținută în Seminarul 6).</p></li>
+<li><p>Frecvențele simulate sunt apropiate de <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.2\)</span> și <span class="math inline">\(0.4\)</span>, iar media, abaterea standard și eroarea absolută medie de <span class="math inline">\(0\)</span>, <span class="math inline">\(0.2887\)</span> și <span class="math inline">\(0.25\)</span>; pentru <span class="math inline">\(D\)</span>: media <span class="math inline">\(\approx0\)</span>, abaterea standard <span class="math inline">\(\approx0.408\)</span> și <span class="math inline">\(\PP(|D|&gt;0.5)\approx0.25\)</span>. Histograma lui <span class="math inline">\(D\)</span> nu este plată, ci are formă de triunghi (densitatea <span class="math inline">\(1-|d|\)</span> pe <span class="math inline">\((-1,1)\)</span>, obținută în <a href="06-vectori-aleatori.html" class="curs-ref">Seminarul 6</a>).</p></li>
 </ol>
 </div>
 </div>
@@ -1710,6 +1725,9 @@ Wagaman, Amy S., and Robert P. Dobrow. 2021. <em>Probability with Applications a
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../laborator_nosols/06-vectori-aleatori.html" class="pagination-link" aria-label="6. Vectori aleatori: repartiții comune, covarianță și medie condiționată">
+        <span class="nav-page-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->
