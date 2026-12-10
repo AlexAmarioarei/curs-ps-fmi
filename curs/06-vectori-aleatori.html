@@ -89,6 +89,7 @@ div.csl-indent {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../curs/07-teoreme-limita.html" rel="next">
 <link href="../curs/05-repartitii-continue.html" rel="prev">
 <link href="../images/ps_sticker.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -297,6 +298,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
  <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
+ <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -335,6 +340,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
  <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
+ <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -438,6 +447,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link active">
  <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/07-teoreme-limita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Inegalități probabiliste și teoreme limită</span></a>
   </div>
 </li>
       </ul>
@@ -1093,7 +1108,7 @@ X\le\frac l2\sin\Theta .
 </div>
 </div>
 <p><a href="..\figuri\tikz\020ae138c0fe8a47027e44456dffccea1514004d.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4"><img src="..\figuri\tikz\020ae138c0fe8a47027e44456dffccea1514004d.svg" class="curs-tikz img-fluid" width="428"></a></p>
-<p>Simularea din <a href="#fig-k06-buffon" class="quarto-xref">Figura&nbsp;4</a> (dreapta) arată cum estimatorul <span class="math inline">\(\hat\pi_N=2lN/(n d)\)</span> se apropie de <span class="math inline">\(\pi\)</span> pe măsură ce numărul de aruncări crește; convergența este însă lentă (vom vedea în Cursul 7 de ce eroarea este de ordinul <span class="math inline">\(1/\sqrt N\)</span>).</p>
+<p>Simularea din <a href="#fig-k06-buffon" class="quarto-xref">Figura&nbsp;4</a> (dreapta) arată cum estimatorul <span class="math inline">\(\hat\pi_N=2lN/(n d)\)</span> se apropie de <span class="math inline">\(\pi\)</span> pe măsură ce numărul de aruncări crește; convergența este însă lentă (vom vedea în <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a> de ce eroarea este de ordinul <span class="math inline">\(1/\sqrt N\)</span>).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1777</span>)                     <span class="co"># anul în care Buffon a publicat problema</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="fl">1e5</span>; l <span class="ot">&lt;-</span> <span class="dv">1</span>; d <span class="ot">&lt;-</span> <span class="dv">2</span></span>
@@ -1783,7 +1798,7 @@ Figura&nbsp;7: 500 de perechi <span class="math inline">\((X, X^2)\)</span> cu <
 <div class="curs-proof">
 <p><em>Demonstrație.</em> Conform observației de mai sus, putem presupune (înlocuind <span class="math inline">\(X,Y\)</span> cu variantele standardizate) că <span class="math inline">\(\E[X]=\E[Y]=0\)</span> și <span class="math inline">\(\Var(X)=\Var(Y)=1\)</span>, deci <span class="math inline">\(\E[X^2]=\E[Y^2]=1\)</span> și <span class="math inline">\(\rho(X,Y)=\E[XY]\)</span>. Pentru orice <span class="math inline">\(\lambda\in\R\)</span>, <span class="math display">\[
 0\le\E\big[(X+\lambda Y)^2\big]=\lambda^2\E[Y^2]+2\lambda\E[XY]+\E[X^2]=\lambda^2+2\lambda\rho+1 .
-\]</span> Un polinom de gradul doi în <span class="math inline">\(\lambda\)</span> care este nenegativ pentru orice <span class="math inline">\(\lambda\)</span> are discriminantul nepozitiv: <span class="math inline">\(\Delta=4\rho^2-4\le0\)</span>, adică <span class="math inline">\(\rho^2\le1\)</span>. (Aceeași idee, aplicată fără standardizare, conduce la inegalitatea Cauchy–Schwarz <span class="math inline">\((\E[XY])^2\le\E[X^2]\E[Y^2]\)</span>, pe care o vom regăsi în Cursul 7.)</p>
+\]</span> Un polinom de gradul doi în <span class="math inline">\(\lambda\)</span> care este nenegativ pentru orice <span class="math inline">\(\lambda\)</span> are discriminantul nepozitiv: <span class="math inline">\(\Delta=4\rho^2-4\le0\)</span>, adică <span class="math inline">\(\rho^2\le1\)</span>. (Aceeași idee, aplicată fără standardizare, conduce la inegalitatea Cauchy–Schwarz <span class="math inline">\((\E[XY])^2\le\E[X^2]\E[Y^2]\)</span>, pe care o vom regăsi în <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>.)</p>
 <p>Să presupunem acum că <span class="math inline">\(\rho=1\)</span>. Atunci <span class="math inline">\(\E[(X+\lambda Y)^2]=\lambda^2+2\lambda+1=(\lambda+1)^2\)</span>, iar pentru <span class="math inline">\(\lambda=-1\)</span> obținem <span class="math inline">\(\E[(X-Y)^2]=0\)</span>. O variabilă nenegativă cu media 0 este nulă cu probabilitate 1, deci <span class="math inline">\(\PP(X=Y)=1\)</span>. Revenind la variabilele inițiale, <span class="math inline">\(\frac{X-\mu_X}{\sigma_X}=\frac{Y-\mu_Y}{\sigma_Y}\)</span> cu probabilitate 1, adică <span class="math display">\[
 Y=\frac{\sigma_Y}{\sigma_X}X+\frac{\sigma_X\mu_Y-\sigma_Y\mu_X}{\sigma_X}=aX+b,\qquad a=\frac{\sigma_Y}{\sigma_X}&gt;0 .
 \]</span> Cazul <span class="math inline">\(\rho=-1\)</span> se tratează analog, cu <span class="math inline">\(\lambda=1\)</span>, obținând <span class="math inline">\(a&lt;0\)</span>. Reciproc, dacă <span class="math inline">\(Y=aX+b\)</span>, atunci <span class="math inline">\(\Cov(X,Y)=a\sigma_X^2\)</span>, <span class="math inline">\(\sigma_Y=|a|\sigma_X\)</span> și <span class="math inline">\(\rho=a/|a|=\pm1\)</span>.<span class="curs-qed">■</span></p>
@@ -2139,7 +2154,7 @@ De reținut
 <p><strong>Sume independente:</strong> <span class="math inline">\(f_{X+Y}(z)=\int f_X(x)f_Y(z-x)\dd x\)</span>; <span class="math inline">\(\Pois(\lambda)+\Pois(\mu)=\Pois(\lambda+\mu)\)</span>; <span class="math inline">\(\sum_{i=1}^n\Exp(\lambda)=\GammaD(n,\lambda)\)</span>; <span class="math inline">\(\Norm(\mu_1,\sigma_1^2)+\Norm(\mu_2,\sigma_2^2)=\Norm(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\)</span>; subțiere Poisson: <span class="math inline">\(X\mid N\sim\Bin(N,p)\)</span>, <span class="math inline">\(N\sim\Pois(\lambda)\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(X\sim\Pois(\lambda p)\indep N-X\sim\Pois(\lambda(1-p))\)</span>.</p>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Media și varianța sumelor de variabile independente, împreună cu inegalitatea Cauchy–Schwarz (întâlnită astăzi sub forma <span class="math inline">\(|\rho|\le1\)</span>), sunt punctul de plecare pentru inegalitățile și teoremele limită din Cursul 7: Legea Numerelor Mari și Teorema Limită Centrală. În Cursul 8 un eșantion va fi modelat ca un vector de variabile aleatoare independente și identic repartizate, iar faptul că suma de variabile normale independente este normală va da repartiția mediei de selecție. Formula lui Bayes pentru densități este motorul statisticii bayesiene (Cursul 11), iar media condiționată, ca cel mai bun predictor, împreună cu covarianța și corelația, stă la baza regresiei liniare din Cursul 14.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Media și varianța sumelor de variabile independente, împreună cu inegalitatea Cauchy–Schwarz (întâlnită astăzi sub forma <span class="math inline">\(|\rho|\le1\)</span>), sunt punctul de plecare pentru inegalitățile și teoremele limită din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>: Legea Numerelor Mari și Teorema Limită Centrală. În Cursul 8 un eșantion va fi modelat ca un vector de variabile aleatoare independente și identic repartizate, iar faptul că suma de variabile normale independente este normală va da repartiția mediei de selecție. Formula lui Bayes pentru densități este motorul statisticii bayesiene (Cursul 11), iar media condiționată, ca cel mai bun predictor, împreună cu covarianța și corelația, stă la baza regresiei liniare din Cursul 14.</p>
 </section>
 <section id="sec-k06-exercitii" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Exerciții rezolvate</h1>
@@ -3071,6 +3086,9 @@ Chan, Stanley H. 2021. <em>Introduction to Probability for Data Science</em>. Mi
       </a>          
   </div>
   <div class="nav-page nav-page-next">
+      <a href="../curs/07-teoreme-limita.html" class="pagination-link" aria-label="7. Inegalități probabiliste și teoreme limită">
+        <span class="nav-page-text">7. Inegalități probabiliste și teoreme limită</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
   </div>
 </nav>
 </div> <!-- /content -->

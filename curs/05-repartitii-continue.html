@@ -298,6 +298,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
  <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
+ <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -336,6 +340,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
  <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
+ <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -439,6 +447,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/07-teoreme-limita.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Inegalități probabiliste și teoreme limită</span></a>
   </div>
 </li>
       </ul>
@@ -546,7 +560,7 @@ Planul cursului
 <p><strong>Structura.</strong> Recapitulare; repartiția uniformă; universalitatea repartiției uniforme (metoda inversei); repartiția exponențială (lipsa de memorie, procesul Poisson, trecerea de la timp discret la timp continuu); repartiția normală (standardizare, regula 68–95–99.7, de ce apare atât de des); repartițiile Gamma și Beta; transformări de variabile aleatoare; asimetria și aplatizarea unei repartiții; tabel sinteză; exerciții rezolvate și exerciții propuse. Pentru aprofundare: <span class="citation" data-cites="blitzstein2019">(<a href="#ref-blitzstein2019" role="doc-biblioref">Blitzstein and Hwang 2019</a>, cap. 5 și 8)</span>, <span class="citation" data-cites="bertsekas2008">(<a href="#ref-bertsekas2008" role="doc-biblioref">Bertsekas and Tsitsiklis 2008</a>, cap. 3–4)</span>, <span class="citation" data-cites="chan2021">(<a href="#ref-chan2021" role="doc-biblioref">Chan 2021</a>, cap. 4, în special sec.&nbsp;4.5–4.8)</span>.</p>
 </div>
 </div>
-<p>În <a href="04-va-continue.html" class="curs-ref">Cursul 4</a> am introdus noțiunile generale legate de variabilele aleatoare continue: densitatea, funcția de repartiție, cuantilele, media și varianța. În acest curs studiem câteva repartiții continue care apar atât de des în aplicații încât merită un nume propriu. <strong>Repartiția uniformă</strong> modelează alegerea „la întâmplare” a unui punct dintr-un interval și, după cum vom vedea, stă la baza simulării oricărei alte repartiții (<em>universalitatea repartiției uniforme</em>). <strong>Repartiția exponențială</strong> modelează duratele de viață și timpii de așteptare ai unor sisteme care „nu îmbătrânesc” (<em>proprietatea lipsei de memorie</em>). <strong>Repartiția normală</strong> (gaussiană) este, fără îndoială, cea mai importantă repartiție a teoriei probabilităților și a statisticii, datorită teoremei limită centrale (Cursul 7). Vom prezenta pe scurt și repartițiile Gamma și Beta, care generalizează exemplele anterioare și vor reapărea în partea de statistică.</p>
+<p>În <a href="04-va-continue.html" class="curs-ref">Cursul 4</a> am introdus noțiunile generale legate de variabilele aleatoare continue: densitatea, funcția de repartiție, cuantilele, media și varianța. În acest curs studiem câteva repartiții continue care apar atât de des în aplicații încât merită un nume propriu. <strong>Repartiția uniformă</strong> modelează alegerea „la întâmplare” a unui punct dintr-un interval și, după cum vom vedea, stă la baza simulării oricărei alte repartiții (<em>universalitatea repartiției uniforme</em>). <strong>Repartiția exponențială</strong> modelează duratele de viață și timpii de așteptare ai unor sisteme care „nu îmbătrânesc” (<em>proprietatea lipsei de memorie</em>). <strong>Repartiția normală</strong> (gaussiană) este, fără îndoială, cea mai importantă repartiție a teoriei probabilităților și a statisticii, datorită teoremei limită centrale (<a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>). Vom prezenta pe scurt și repartițiile Gamma și Beta, care generalizează exemplele anterioare și vor reapărea în partea de statistică.</p>
 <p>În ultima parte a cursului răspundem la întrebarea: dacă <span class="math inline">\(X\)</span> are o repartiție cunoscută și <span class="math inline">\(g\)</span> este o funcție dată, care este repartiția variabilei <span class="math inline">\(Y=g(X)\)</span>? Vom descrie metoda funcției de repartiție și formula schimbării de variabilă pentru densități, cu aplicații la repartițiile hi-pătrat și log-normală.</p>
 <section id="sec-k05-recap" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Recapitulare</h1>
@@ -1110,7 +1124,7 @@ Observație
 </section>
 <section id="sec-k05-normala" class="level1" data-number="5">
 <h1 data-number="5"><span class="header-section-number">5</span> Repartiția normală</h1>
-<p>Repartiția normală a apărut istoric ca aproximare a repartiției binomiale (de Moivre, 1733) și ca model pentru erorile de măsurare (Gauss, Laplace). Importanța ei excepțională provine din teorema limită centrală (Cursul 7): suma unui număr mare de variabile aleatoare independente, fiecare cu o contribuție mică, are o repartiție aproximativ normală. De aceea multe mărimi naturale (înălțimi, erori de măsură, note la examene cu mulți itemi) au histograme în formă de „clopot”.</p>
+<p>Repartiția normală a apărut istoric ca aproximare a repartiției binomiale (de Moivre, 1733) și ca model pentru erorile de măsurare (Gauss, Laplace). Importanța ei excepțională provine din teorema limită centrală (<a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>): suma unui număr mare de variabile aleatoare independente, fiecare cu o contribuție mică, are o repartiție aproximativ normală. De aceea multe mărimi naturale (înălțimi, erori de măsură, note la examene cu mulți itemi) au histograme în formă de „clopot”.</p>
 <div class="curs-box istoric">
 <div class="curs-box-title">
 Notă istorică
@@ -1375,7 +1389,7 @@ Atenție!
 </section>
 <section id="sec-k05-origine-normala" class="level2" data-number="5.6">
 <h2 data-number="5.6" class="anchored" data-anchor-id="sec-k05-origine-normala"><span class="header-section-number">5.6</span> De ce apare repartiția normală atât de des?</h2>
-<p>La începutul secțiunii am afirmat că suma multor contribuții aleatoare mici și independente este aproximativ normală. Enunțul precis și demonstrația (Teorema Limită Centrală) vor fi date în Cursul 7; deocamdată vrem să <em>vedem</em> fenomenul pe cel mai simplu exemplu: adunăm variabile uniforme, a căror densitate, un dreptunghi, nu seamănă deloc cu un clopot; pentru detalii, vezi <span class="citation" data-cites="chan2021">(<a href="#ref-chan2021" role="doc-biblioref">Chan 2021, sec. 4.6.4</a>)</span>.</p>
+<p>La începutul secțiunii am afirmat că suma multor contribuții aleatoare mici și independente este aproximativ normală. Enunțul precis și demonstrația (Teorema Limită Centrală) vor fi date în <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>; deocamdată vrem să <em>vedem</em> fenomenul pe cel mai simplu exemplu: adunăm variabile uniforme, a căror densitate, un dreptunghi, nu seamănă deloc cu un clopot; pentru detalii, vezi <span class="citation" data-cites="chan2021">(<a href="#ref-chan2021" role="doc-biblioref">Chan 2021, sec. 4.6.4</a>)</span>.</p>
 <div id="box-ex-k05-suma-unif" class="curs-box exemplu">
 <div class="curs-box-title">
 <span class="curs-box-label">Exemplul 8</span> <span class="curs-box-name">(Suma a două variabile uniforme independente)</span>
@@ -1931,7 +1945,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a> trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din Cursul 7 explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În Cursul 8, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a> trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a> explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În Cursul 8, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
 </section>
 <section id="sec-k05-exercitii" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Exerciții rezolvate</h1>

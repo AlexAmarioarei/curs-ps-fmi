@@ -1,0 +1,1733 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Seminarul 7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală – Probabilități și Statistică 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../laborator_nosols/06-vectori-aleatori.html" rel="prev">
+<link href="../images/ps_sticker.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Niciun rezultat",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Trimite",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<!-- Fonturi: Fira Sans (titluri, casete), Fira Mono (cod); textul folosește Palatino / TeX Gyre Pagella -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&amp;family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+<script>
+window.MathJax = { tex: { macros: {
+  PP: "\\mathbb{P}",
+  E: "\\mathbb{E}",
+  Var: "\\operatorname{Var}",
+  Cov: "\\operatorname{Cov}",
+  Corr: "\\operatorname{Corr}",
+  MSE: "\\operatorname{EPM}",
+  Bias: "\\operatorname{Dep}",
+  sgn: "\\operatorname{sgn}",
+  argmax: "\\operatorname*{arg\\,max}",
+  argmin: "\\operatorname*{arg\\,min}",
+  R: "\\mathbb{R}",
+  N: "\\mathbb{N}",
+  Z: "\\mathbb{Z}",
+  Q: "\\mathbb{Q}",
+  F: "\\mathcal{F}",
+  A: "\\mathcal{A}",
+  B: "\\mathcal{B}",
+  Ind: "\\mathbf{1}",
+  dd: "\\,\\mathrm{d}",
+  eqd: "\\overset{d}{=}",
+  iid: "\\text{i.i.d.}",
+  asto: "\\xrightarrow{\\text{a.s.}}",
+  pto: "\\xrightarrow{\\;\\PP\\;}",
+  dto: "\\xrightarrow{\\;d\\;}",
+  Lto: "\\xrightarrow{L^2}",
+  indep: "\\perp\\!\\!\\!\\perp",
+  Bern: "\\mathrm{Bernoulli}",
+  Bin: "\\mathrm{Bin}",
+  HGeom: "\\mathrm{HGeom}",
+  Geom: "\\mathrm{Geom}",
+  NBin: "\\mathrm{NBin}",
+  Pois: "\\mathrm{Pois}",
+  Unif: "\\mathcal{U}",
+  Exp: "\\mathrm{Exp}",
+  Norm: "\\mathcal{N}",
+  GammaD: "\\mathrm{Gamma}",
+  BetaD: "\\mathrm{Beta}",
+  Cauchy: "\\mathrm{Cauchy}",
+  Multin: "\\mathrm{Mult}",
+  chisq: ["\\chi^2_{#1}", 1],
+  Stud: ["t_{#1}", 1],
+  Fish: ["F_{#1,#2}", 2],
+  bx: "\\mathbf{x}",
+  bX: "\\mathbf{X}",
+  bbeta: "\\boldsymbol{\\beta}",
+  hth: "\\hat{\\theta}",
+  Xbar: "\\bar{X}_n",
+  xbar: "\\bar{x}_n"
+},
+  inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true, tags: 'none' },
+  chtml: { scale: 1.0 } };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../css/site_style.css">
+<meta property="og:title" content="Seminarul 7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală – Probabilități și Statistică 2026-2027">
+<meta property="og:description" content="Fișă de lucru (fără rezolvări)">
+<meta property="og:site_name" content="Probabilități și Statistică 2026-2027">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/ps_sticker.png" alt="" class="navbar-logo light-content">
+    <img src="../images/ps_sticker.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Probabilități și Statistică 2026-2027</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> <i class="bi bi-info-circle" role="img">
+</i> 
+<span class="menu-text">Informații generale</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-note-de-curs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-journal-text" role="img">
+</i> 
+ <span class="menu-text">Note de curs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-note-de-curs">    
+        <li>
+    <a class="dropdown-item" href="../curs/index.html"><i class="bi bi-grid-3x3-gap" role="img">
+</i> 
+ <span class="dropdown-text">Toate cursurile (note și slide-uri)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../curs/01-camp-probabilitate.html">
+ <span class="dropdown-text">Cursul 1 — Câmp de probabilitate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/02-conditionare-independenta.html">
+ <span class="dropdown-text">Cursul 2 — Probabilitate condiționată și independență</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/03-va-discrete.html">
+ <span class="dropdown-text">Cursul 3 — Variabile aleatoare discrete</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/04-va-continue.html">
+ <span class="dropdown-text">Cursul 4 — Variabile aleatoare continue</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
+ <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
+ <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-note-de-laborator" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Note de laborator</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-note-de-laborator">    
+        <li>
+    <a class="dropdown-item" href="../laborator/index.html"><i class="bi bi-grid-3x3-gap" role="img">
+</i> 
+ <span class="dropdown-text">Toate seminarele și laboratoarele (fișe de lucru, rezolvări, slide-uri)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/01-evenimente-numarare-R.html">
+ <span class="dropdown-text">Seminarul 1 — Evenimente, probabilități și numărare. Primii pași în R (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/02-conditionare-independenta.html">
+ <span class="dropdown-text">Seminarul 2 — Probabilități condiționate, formula lui Bayes și independență (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/03-va-discrete.html">
+ <span class="dropdown-text">Seminarul 3 — Variabile aleatoare discrete și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/04-medie-varianta.html">
+ <span class="dropdown-text">Seminarul 4 — Media și varianța variabilelor aleatoare discrete. Metoda indicatorilor (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
+ <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
+ <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../proiect/proiect.html"> <i class="bi bi-gear" role="img">
+</i> 
+<span class="menu-text">Proiect de laborator</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../Introducere_R/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Introducere în R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Introducere_Tidyverse/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Introducere în Tidyverse</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact/contact.html"> <i class="bi bi-pin-map" role="img">
+</i> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../laborator_nosols/01-evenimente-numarare-R.html">Fișe de lucru</a></li><li class="breadcrumb-item"><a href="../laborator_nosols/07-lnm-tlc.html">7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><strong>Note de seminar și laborator</strong></span></a>
+  </div>
+</li>
+        <li class="px-0"><hr class="sidebar-divider hi "></li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Fișe de lucru</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/01-evenimente-numarare-R.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Evenimente, probabilități și numărare. Primii pași în R</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/02-conditionare-independenta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Probabilități condiționate, formula lui Bayes și independență</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/03-va-discrete.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Variabile aleatoare discrete și repartiții uzuale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/04-medie-varianta.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Media și varianța variabilelor aleatoare discrete. Metoda indicatorilor</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/05-va-continue.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Variabile aleatoare continue și repartiții uzuale</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/06-vectori-aleatori.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../laborator_nosols/07-lnm-tlc.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Pe această pagină</h2>
+   
+  <ul>
+  <li><a href="#sec-s07-breviar" id="toc-sec-s07-breviar" class="nav-link active" data-scroll-target="#sec-s07-breviar"><span class="header-section-number">1</span> Breviar</a></li>
+  <li><a href="#sec-s07-inegalitati" id="toc-sec-s07-inegalitati" class="nav-link" data-scroll-target="#sec-s07-inegalitati"><span class="header-section-number">2</span> Inegalitățile lui Markov și Cebîșev</a></li>
+  <li><a href="#sec-s07-lnm" id="toc-sec-s07-lnm" class="nav-link" data-scroll-target="#sec-s07-lnm"><span class="header-section-number">3</span> Legea Numerelor Mari</a></li>
+  <li><a href="#sec-s07-tlc" id="toc-sec-s07-tlc" class="nav-link" data-scroll-target="#sec-s07-tlc"><span class="header-section-number">4</span> Teorema Limită Centrală</a></li>
+  <li><a href="#sec-s07-suplimentare" id="toc-sec-s07-suplimentare" class="nav-link" data-scroll-target="#sec-s07-suplimentare"><span class="header-section-number">5</span> Exerciții suplimentare</a></li>
+  <li><a href="#sec-s07-tema" id="toc-sec-s07-tema" class="nav-link" data-scroll-target="#sec-s07-tema"><span class="header-section-number">6</span> Temă</a></li>
+  <li><a href="#bibliografie" id="toc-bibliografie" class="nav-link" data-scroll-target="#bibliografie">Bibliografie</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../laborator_nosols/01-evenimente-numarare-R.html">Fișe de lucru</a></li><li class="breadcrumb-item"><a href="../laborator_nosols/07-lnm-tlc.html">7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">Seminarul 7. Inegalități, Legea Numerelor Mari și Teorema Limită Centrală</h1>
+<p class="subtitle lead">Fișă de lucru (fără rezolvări)</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<details class="slides-embed" open="">
+<summary><i class="bi bi-easel2"></i> Slide-urile seminarului și laboratorului 7</summary>
+<div class="slides-embed-bar">
+  <a class="btn btn-sm btn-primary" href="../slides/laborator_nosols/seminar07.html" target="_blank" rel="noopener"><i class="bi bi-arrows-fullscreen"></i> Deschide slide-urile pe tot ecranul</a>
+  <span class="slides-embed-hint">În prezentare: <kbd>←</kbd> <kbd>→</kbd> navigare, <kbd>F</kbd> ecran complet, <kbd>M</kbd> meniu, <kbd>O</kbd> privire de ansamblu.</span>
+</div>
+<div class="slides-embed-frame">
+  <iframe src="../slides/laborator_nosols/seminar07.html" loading="lazy" allowfullscreen="" title="Slide-urile seminarului și laboratorului 7"></iframe>
+</div>
+</details>
+<div class="callout callout-style-simple callout-note">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p>Aceasta este <strong>fișa de lucru</strong>: enunțurile, scheletele de cod R și răspunsurile finale pentru exercițiile marcate „Dacă timpul permite” și „Pentru acasă”. Rezolvările complete vor fi publicate ulterior.</p>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Planul seminarului și laboratorului
+</div>
+<div class="curs-box-body">
+<p>În toate laboratoarele de până acum am aproximat probabilități și medii prin simulare: am repetat un experiment de multe ori și am calculat <code>mean(...)</code>. De ce funcționează această metodă și cât de precisă este? Răspunsul îl dau rezultatele din <a href="..\curs\07-teoreme-limita.html" class="curs-ref">Cursul 7</a>. <strong>Legea Numerelor Mari</strong> spune că media a <span class="math inline">\(n\)</span> observații independente se apropie de media teoretică; <strong>inegalitățile</strong> lui Markov și Cebîșev dau garanții valabile pentru orice repartiție, dar prudente; <strong>Teorema Limită Centrală</strong> descrie precis fluctuațiile sumelor și ale mediilor, cu ajutorul repartiției normale. În ședința de astăzi le punem la lucru pe probleme de dimensionare (câte observații sunt necesare? ce capacitate trebuie să aibă un server?) și verificăm fiecare rezultat în R. Fiecare exercițiu are o parte matematică (<em>Seminar</em>) și una în R (<em>Laborator</em>), iar funcțiile scrise la început sunt refolosite pe parcurs.</p>
+<p><strong>Obiective.</strong> La sfârșitul ședinței studentul trebuie să poată:</p>
+<ol type="1">
+<li>aplica inegalitățile lui Markov, Cebîșev și Cantelli atunci când se cunosc doar media și varianța și aprecia, prin comparație cu probabilitățile exacte, cât de prudente sunt marginile obținute;</li>
+<li>determina numărul de observații necesar pentru o precizie și o încredere date (cu inegalitatea lui Cebîșev, cu inegalitatea lui Hoeffding și cu Teorema Limită Centrală) și calcula marja de eroare a unei probabilități estimate prin simulare;</li>
+<li>ilustra Legea Numerelor Mari prin medii curente și frecvențe relative, recunoaște situațiile în care legea nu se aplică (medie inexistentă) sau convergența este lentă (varianță infinită) și estima o integrală prin simulare;</li>
+<li>aplica Teorema Limită Centrală: standardizarea unei sume, aproximarea normală, corecția de continuitate pentru repartiția binomială, probleme „inverse” de dimensionare;</li>
+<li>simula în R <span class="math inline">\(B\)</span> eșantioane de volum <span class="math inline">\(n\)</span> dintr-o dată (<code>matrix</code> + <code>rowMeans</code>/<code>rowSums</code>), compara histograma sumelor standardizate cu densitatea normală și compara aproximările cu valorile exacte (<code>pbinom</code>, <code>pgamma</code>, <code>ppois</code>).</li>
+</ol>
+<p><strong>Structura.</strong> Breviar; inegalitățile lui Markov și Cebîșev; Legea Numerelor Mari; Teorema Limită Centrală; exerciții suplimentare; temă. Pentru aprofundare: <span class="citation" data-cites="blitzstein2019">(<a href="#ref-blitzstein2019" role="doc-biblioref">Blitzstein and Hwang 2019</a>, cap. 10)</span>, <span class="citation" data-cites="bertsekas2008">(<a href="#ref-bertsekas2008" role="doc-biblioref">Bertsekas and Tsitsiklis 2008</a>, cap. 5)</span>, <span class="citation" data-cites="chan2021">(<a href="#ref-chan2021" role="doc-biblioref">Chan 2021</a>, cap. 6)</span>, pentru simulări în R <span class="citation" data-cites="dobrow2021">(<a href="#ref-dobrow2021" role="doc-biblioref">Wagaman and Dobrow 2021</a>)</span>, iar pentru aplicațiile inegalităților în analiza algoritmilor <span class="citation" data-cites="mitzenmacher2017">(<a href="#ref-mitzenmacher2017" role="doc-biblioref">Mitzenmacher and Upfal 2017</a>, cap. 3 și 4)</span>.</p>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Planul ședinței
+</div>
+<div class="curs-box-body">
+<p><strong>De rezolvat la seminar</strong> (în această ordine):</p>
+<ul>
+<li>Exercițiul <a href="#box-exr-s07-server" class="curs-ref">2</a> — inegalitățile lui Markov, Cebîșev și Cantelli când repartiția nu este cunoscută; dimensionarea unei capacități;</li>
+<li>Exercițiul <a href="#box-exr-s07-n-necesar" class="curs-ref">3</a> — numărul de observații necesar (Cebîșev, TLC, Hoeffding); funcțiile <code>n_necesar</code> și <code>incredere</code>;</li>
+<li>Exercițiul <a href="#box-exr-s07-medii-curente" class="curs-ref">4</a> — Legea Numerelor Mari prin medii curente; funcțiile <code>medii_curente</code> și <code>deseneaza</code>, <code>matrix</code> + <code>rowMeans</code>;</li>
+<li>Exercițiul <a href="#box-exr-s07-tlc-uniforme" class="curs-ref">8</a> — Teorema Limită Centrală pentru sume de uniforme; funcțiile <code>suma_std</code> și <code>rnorm12</code>;</li>
+<li>Exercițiul <a href="#box-exr-s07-utilizatori" class="curs-ref">11</a> — aproximarea normală a binomialei, corecția de continuitate și o problemă inversă de dimensionare.</li>
+</ul>
+<p><strong>Dacă timpul permite:</strong></p>
+<ul>
+<li>Exercițiul <a href="#box-exr-s07-frecventa" class="curs-ref">5</a> — marja de eroare a unei probabilități estimate prin simulare;</li>
+<li>Exercițiul <a href="#box-exr-s07-rotunjire" class="curs-ref">10</a> — erori de rotunjire: Cebîșev, TLC și o problemă inversă;</li>
+<li>Exercițiul <a href="#box-exr-s07-tlc-exp" class="curs-ref">9</a> — TLC pentru o repartiție asimetrică, comparată cu repartiția exactă Gamma.</li>
+</ul>
+<p><strong>Pentru acasă:</strong></p>
+<ul>
+<li>Exercițiile <a href="#box-exr-s07-margini" class="curs-ref">1</a> (cât de prudente sunt marginile), <a href="#box-exr-s07-cozi-grele" class="curs-ref">6</a> (repartiții cu cozi grele) și <a href="#box-exr-s07-monte-carlo" class="curs-ref">7</a> (o integrală calculată prin simulare);</li>
+<li>exercițiile suplimentare <a href="#box-exr-s07-chernoff" class="curs-ref">12</a>, <a href="#box-exr-s07-poisson-normal" class="curs-ref">13</a>, <a href="#box-exr-s07-maxim" class="curs-ref">14</a> și <a href="#box-exr-s07-banda" class="curs-ref">15</a> (Secțiunea <a href="#sec-s07-suplimentare" class="curs-ref">5</a>);</li>
+<li>enunțurile din Secțiunea <a href="#sec-s07-tema" class="curs-ref">6</a>.</li>
+</ul>
+<p>Rezolvările complete vor fi publicate ulterior; scheletele de cod R se completează în locurile marcate cu <code>___</code>. Exercițiile marcate „Dacă timpul permite” și „Pentru acasă” au, după enunț, răspunsurile finale, pentru verificare.</p>
+</div>
+</div>
+<section id="sec-s07-breviar" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Breviar</h1>
+<p>Folosim rezultatele din <a href="..\curs\07-teoreme-limita.html" class="curs-ref">Cursul 7</a> și proprietățile repartiției normale din <a href="..\curs\05-repartitii-continue.html" class="curs-ref">Cursul 5</a>. Le reamintim pe scurt; în rezolvări (publicate ulterior) indicăm la fiecare pas rezultatul aplicat. Peste tot, <span class="math inline">\(X_1,X_2,\dots\)</span> sunt variabile aleatoare independente și identic repartizate (i.i.d.), cu media <span class="math inline">\(\mu\)</span> și varianța <span class="math inline">\(\sigma^2\)</span>, <span class="math inline">\(S_n=X_1+\dots+X_n\)</span> este suma primelor <span class="math inline">\(n\)</span>, iar <span class="math inline">\(\Xbar=S_n/n\)</span> este media lor.</p>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Rezultate din Cursul 7 folosite azi
+</div>
+<div class="curs-box-body">
+<ul>
+<li><strong>Inegalitatea lui Markov</strong> (Teorema <a href="..\curs\07-teoreme-limita.html#box-thm-k07-markov" class="curs-ref">4 din Cursul 7</a>): dacă <span class="math inline">\(X\ge0\)</span> și <span class="math inline">\(a&gt;0\)</span>, atunci <span class="math inline">\(\PP(X\ge a)\le\dfrac{\E[X]}{a}\)</span>.</li>
+<li><strong>Inegalitatea lui Cebîșev</strong> (Teorema <a href="..\curs\07-teoreme-limita.html#box-thm-k07-cebisev" class="curs-ref">5 din Cursul 7</a>): <span class="math inline">\(\PP(|X-\mu|\ge a)\le\dfrac{\sigma^2}{a^2}\)</span>; echivalent, <span class="math inline">\(\PP(|X-\mu|\ge k\sigma)\le\dfrac1{k^2}\)</span> (Exemplul <a href="..\curs\07-teoreme-limita.html#box-ex-k07-cebisev-k" class="curs-ref">4 din Cursul 7</a>).</li>
+<li><strong>Inegalitatea lui Cantelli</strong> (Propoziția <a href="..\curs\07-teoreme-limita.html#box-prop-k07-cantelli" class="curs-ref">7 din Cursul 7</a>), pentru abateri într-un singur sens: <span class="math inline">\(\PP(X-\mu\ge a)\le\dfrac{\sigma^2}{\sigma^2+a^2}\)</span>. <strong>Inegalitatea lui Chernoff</strong> (Teorema <a href="..\curs\07-teoreme-limita.html#box-thm-k07-chernoff" class="curs-ref">8 din Cursul 7</a>): <span class="math inline">\(\PP(X\ge a)\le e^{-ta}\,\E[e^{tX}]\)</span> pentru orice <span class="math inline">\(t&gt;0\)</span>.</li>
+<li>Dacă <span class="math inline">\(X\)</span> ia valori în <span class="math inline">\([a,b]\)</span>, atunci <span class="math inline">\(\Var(X)\le\frac{(b-a)^2}{4}\)</span> (Propoziția <a href="..\curs\07-teoreme-limita.html#box-prop-k07-var-ab" class="curs-ref">6 din Cursul 7</a>); în particular <span class="math inline">\(p(1-p)\le\frac14\)</span>.</li>
+<li><strong>Media eșantionului</strong> (Propoziția <a href="..\curs\07-teoreme-limita.html#box-prop-k07-medie-esantion" class="curs-ref">17 din Cursul 7</a>): <span class="math inline">\(\E[\Xbar]=\mu\)</span> și <span class="math inline">\(\Var(\Xbar)=\dfrac{\sigma^2}{n}\)</span>; pentru sumă, <span class="math inline">\(\E[S_n]=n\mu\)</span> și <span class="math inline">\(\Var(S_n)=n\sigma^2\)</span>.</li>
+<li><strong>Legea Numerelor Mari</strong> (Teoremele <a href="..\curs\07-teoreme-limita.html#box-thm-k07-lnm-slaba" class="curs-ref">18 din Cursul 7</a> și <a href="..\curs\07-teoreme-limita.html#box-thm-k07-lnm-tare" class="curs-ref">19 din Cursul 7</a>): dacă media <span class="math inline">\(\mu\)</span> există, atunci <span class="math inline">\(\Xbar\to\mu\)</span>; dacă și <span class="math inline">\(\sigma^2&lt;\infty\)</span>, avem marginea explicită <span class="math display">\[\PP\big(|\Xbar-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}.\]</span> Caz particular: frecvența relativă a unui eveniment în <span class="math inline">\(n\)</span> repetări independente tinde la probabilitatea lui (Exemplul <a href="..\curs\07-teoreme-limita.html#box-ex-k07-frecventa" class="curs-ref">10 din Cursul 7</a>).</li>
+<li><strong>Inegalitatea lui Hoeffding</strong> (<a href="..\curs\07-teoreme-limita.html" class="curs-ref">Cursul 7</a>): dacă <span class="math inline">\(X_1,\dots,X_n\)</span> sunt independente, cu valori în <span class="math inline">\([a,b]\)</span> și cu aceeași medie <span class="math inline">\(\mu\)</span>, atunci <span class="math inline">\(\PP\big(|\Xbar-\mu|\ge\varepsilon\big)\le2\exp\Big(-\dfrac{2n\varepsilon^2}{(b-a)^2}\Big)\)</span>.</li>
+<li><strong>Teorema Limită Centrală</strong> (Teorema <a href="..\curs\07-teoreme-limita.html#box-thm-k07-tlc" class="curs-ref">20 din Cursul 7</a>): suma standardizată <span class="math display">\[Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}=\sqrt n\,\frac{\Xbar-\mu}{\sigma}\]</span> are, pentru <span class="math inline">\(n\)</span> mare, aproximativ repartiția <span class="math inline">\(\Norm(0,1)\)</span>. Practic: <span class="math inline">\(S_n\approx\Norm(n\mu,n\sigma^2)\)</span>, <span class="math inline">\(\Xbar\approx\Norm\big(\mu,\frac{\sigma^2}{n}\big)\)</span> și <span class="math inline">\(\PP(S_n\le c)\approx\Phi\Big(\dfrac{c-n\mu}{\sigma\sqrt n}\Big)\)</span>.</li>
+<li><strong>Teorema de Moivre–Laplace cu corecția de continuitate</strong> (Teorema <a href="..\curs\07-teoreme-limita.html#box-thm-k07-moivre" class="curs-ref">21 din Cursul 7</a>): dacă <span class="math inline">\(S_n\sim\Bin(n,p)\)</span> și <span class="math inline">\(k\le l\)</span> sunt întregi, atunci <span class="math display">\[\PP(k\le S_n\le l)\approx\Phi\bigg(\frac{l+\frac12-np}{\sqrt{np(1-p)}}\bigg)-\Phi\bigg(\frac{k-\frac12-np}{\sqrt{np(1-p)}}\bigg).\]</span></li>
+<li><strong>Normala standard</strong> (<a href="..\curs\05-repartitii-continue.html" class="curs-ref">Cursul 5</a>): <span class="math inline">\(\Phi(-z)=1-\Phi(z)\)</span> și <span class="math inline">\(\PP(|Z|\le z)=2\Phi(z)-1\)</span> (Propoziția <a href="..\curs\05-repartitii-continue.html#box-prop-k05-simetrie" class="curs-ref">15 din Cursul 5</a>); cuantilele <span class="math inline">\(z_\alpha=\Phi^{-1}(\alpha)\)</span> cele mai folosite sunt <span class="math inline">\(z_{0.95}\approx1.645\)</span>, <span class="math inline">\(z_{0.975}\approx1.960\)</span>, <span class="math inline">\(z_{0.99}\approx2.326\)</span> și <span class="math inline">\(z_{0.995}\approx2.576\)</span>.</li>
+</ul>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Instrumente R folosite azi
+</div>
+<div class="curs-box-body">
+<ul>
+<li><code>cumsum(x) / seq_along(x)</code> — <strong>mediile curente</strong> (media primelor <span class="math inline">\(n\)</span> valori, <span class="math inline">\(n=1,2,\dots\)</span>); pentru un vector logic, <strong>frecvențele relative curente</strong>. Le reprezentăm grafic în funcție de <span class="math inline">\(n\)</span>, cu limita trasată ca linie orizontală: <code>abline(h = mu)</code>;</li>
+<li><code>matrix(runif(n * B), B)</code> — o matrice cu <span class="math inline">\(B\)</span> linii și <span class="math inline">\(n\)</span> coloane: <strong>fiecare linie este un eșantion de volum <span class="math inline">\(n\)</span></strong>; <code>rowMeans(M)</code> și <code>rowSums(M)</code> dau cele <span class="math inline">\(B\)</span> medii, respectiv sume; <code>apply(M, 1, f)</code> aplică funcția <code>f</code> fiecărei linii, iar <code>colMeans</code> lucrează pe coloane;</li>
+<li><strong>standardizarea</strong> sumelor simulate: <code>(S - n * mu) / (sigma * sqrt(n))</code>;</li>
+<li><code>hist(z, freq = FALSE)</code> — histograma pe scara densității (aria totală <span class="math inline">\(1\)</span>), peste care suprapunem densitatea normală cu <code>curve(dnorm(x), add = TRUE)</code>;</li>
+<li><code>pnorm(z)</code> <span class="math inline">\(=\Phi(z)\)</span> și <code>qnorm(alpha)</code> <span class="math inline">\(=z_\alpha\)</span> (de exemplu <code>qnorm(0.975)</code> <span class="math inline">\(\approx1.96\)</span>); <code>pnorm(x, mu, sigma)</code> pentru <span class="math inline">\(\Norm(\mu,\sigma^2)\)</span> — al treilea argument este <strong>abaterea standard</strong>;</li>
+<li>valoarea exactă față de aproximarea normală: <code>pbinom(k, n, p)</code> față de <code>pnorm((k + 0.5 - n * p) / sqrt(n * p * (1 - p)))</code>; la fel <code>ppois(k, lambda)</code>, iar pentru suma a <span class="math inline">\(n\)</span> variabile <span class="math inline">\(\Exp(\lambda)\)</span>, <code>pgamma(t, n, lambda)</code>;</li>
+<li><code>qqnorm(z)</code>, <code>qqline(z)</code> — diagrama cuantilă–cuantilă: dacă valorile sunt aproximativ normale, punctele se așază pe o dreaptă;</li>
+<li>generatoarele <code>runif(m, a, b)</code>, <code>rexp(m, lambda)</code>, <code>rnorm(m, mu, sigma)</code>, <code>rcauchy(m)</code> (<a href="05-va-continue.html" class="curs-ref">Seminarul 5</a>); <code>integrate(g, a, b)</code> — integrare numerică; <code>optimize(f, c(a, b))</code> — minimul unei funcții pe un interval;</li>
+<li>funcțiile scrise astăzi: <code>n_necesar(eps, delta)</code>, <code>medii_curente(x)</code>, <code>suma_std(n, B, rgen, mu, sigma)</code> și <code>rnorm12(B)</code>.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="sec-s07-inegalitati" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Inegalitățile lui Markov și Cebîșev</h1>
+<p>Inegalitățile din <a href="..\curs\07-teoreme-limita.html" class="curs-ref">Cursul 7</a> răspund la întrebarea: ce putem spune despre o probabilitate atunci când cunoaștem doar media (Markov) sau media și varianța (Cebîșev, Cantelli)? Prețul generalității este prudența: marginile sunt adevărate pentru <em>orice</em> repartiție, deci pot fi departe de probabilitatea exactă. Începem cu o repartiție cunoscută, pentru care putem măsura această distanță, continuăm cu o problemă în care repartiția chiar nu este cunoscută și încheiem cu întrebarea practică a acestei ședințe: de câte observații avem nevoie?</p>
+<div id="box-exr-s07-margini" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 1</span> <span class="curs-box-name">(Reîncercări până la conectare: cât de prudente sunt marginile?)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Un client încearcă să se conecteze la un server aglomerat. Fiecare încercare reușește cu probabilitatea <span class="math inline">\(p=0.2\)</span>, independent de celelalte, iar clientul reîncearcă până când reușește. Fie <span class="math inline">\(X\)</span> numărul de încercări necesare. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Recunoașteți repartiția lui <span class="math inline">\(X\)</span>, calculați <span class="math inline">\(\E[X]\)</span> și <span class="math inline">\(\Var(X)\)</span> și arătați că <span class="math inline">\(\PP(X\ge a)=0.8^{\,a-1}\)</span> pentru orice întreg <span class="math inline">\(a\ge1\)</span>.</p></li>
+<li><p>Mărginiți <span class="math inline">\(\PP(X\ge15)\)</span> cu inegalitățile lui Markov, Cebîșev și Cantelli și comparați cu valoarea exactă.</p></li>
+<li><p>Calculați exact <span class="math inline">\(\PP(|X-\mu|\ge k\sigma)\)</span> pentru <span class="math inline">\(k=2\)</span> și <span class="math inline">\(k=3\)</span> și comparați cu marginea <span class="math inline">\(\frac1{k^2}\)</span>.</p></li>
+<li><p>În R: construiți tabelul marginilor și al valorilor exacte pentru pragurile <span class="math inline">\(a\in\{6,10,15,20,30,40\}\)</span>, reprezentați-le grafic și verificați prin simulare.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(X\sim\Geom(0.2)\)</span>, cu <span class="math inline">\(\E[X]=5\)</span>, <span class="math inline">\(\Var(X)=20\)</span> și <span class="math inline">\(\sigma\approx4.47\)</span>; <span class="math inline">\(\PP(X\ge a)=0.8^{\,a-1}\)</span> (primele <span class="math inline">\(a-1\)</span> încercări eșuează).</p></li>
+<li><p>Valoarea exactă este <span class="math inline">\(0.8^{14}\approx0.0440\)</span>; marginile: Markov <span class="math inline">\(\frac13\approx0.333\)</span>, Cebîșev <span class="math inline">\(0.2\)</span>, Cantelli <span class="math inline">\(\frac{20}{120}\approx0.167\)</span>.</p></li>
+<li><p><span class="math inline">\(k=2\)</span>: <span class="math inline">\(\PP(X\ge14)=0.8^{13}\approx0.0550\)</span>, față de <span class="math inline">\(\frac14=0.25\)</span>; <span class="math inline">\(k=3\)</span>: <span class="math inline">\(\PP(X\ge19)=0.8^{18}\approx0.0180\)</span>, față de <span class="math inline">\(\frac19\approx0.111\)</span>.</p></li>
+<li><p>Pentru <span class="math inline">\(a=6,10,15,20,30,40\)</span>: exact <span class="math inline">\(0.328\)</span>, <span class="math inline">\(0.134\)</span>, <span class="math inline">\(0.044\)</span>, <span class="math inline">\(0.0144\)</span>, <span class="math inline">\(0.0015\)</span>, <span class="math inline">\(0.0002\)</span>; Markov <span class="math inline">\(0.833\)</span>, <span class="math inline">\(0.5\)</span>, <span class="math inline">\(0.333\)</span>, <span class="math inline">\(0.25\)</span>, <span class="math inline">\(0.167\)</span>, <span class="math inline">\(0.125\)</span>; Cebîșev <span class="math inline">\(1\)</span>, <span class="math inline">\(0.8\)</span>, <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.089\)</span>, <span class="math inline">\(0.032\)</span>, <span class="math inline">\(0.016\)</span>; Cantelli <span class="math inline">\(0.952\)</span>, <span class="math inline">\(0.444\)</span>, <span class="math inline">\(0.167\)</span>, <span class="math inline">\(0.082\)</span>, <span class="math inline">\(0.031\)</span>, <span class="math inline">\(0.016\)</span>. Prin simulare: media <span class="math inline">\(\approx5\)</span>, varianța <span class="math inline">\(\approx20\)</span>, frecvențele <span class="math inline">\(\approx0.044\)</span> pentru <span class="math inline">\(\{X\ge15\}\)</span> și <span class="math inline">\(\approx0.055\)</span> pentru <span class="math inline">\(\{|X-\mu|\ge2\sigma\}\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>În exercițiul anterior cunoșteam repartiția, deci inegalitățile nu erau necesare. Situația în care ele sunt de neînlocuit este următoarea: nu știm nimic despre repartiție în afara mediei și a varianței.</p>
+<div id="box-exr-s07-server" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 2</span> <span class="curs-box-name">(Ce putem garanta când știm doar media și varianța?)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Numărul <span class="math inline">\(X\)</span> de cereri primite într-o zi de un serviciu web este o variabilă aleatoare pozitivă a cărei repartiție <strong>nu</strong> este cunoscută. Din istoricul serviciului se știe doar că media este <span class="math inline">\(\mu=12\,000\)</span> de cereri pe zi, iar abaterea standard <span class="math inline">\(\sigma=1500\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Folosind doar media, ce se poate spune despre <span class="math inline">\(\PP(X\ge18\,000)\)</span>?</p></li>
+<li><p>Folosind și abaterea standard, mărginiți <span class="math inline">\(\PP(X\ge18\,000)\)</span> cu inegalitățile lui Cebîșev și Cantelli.</p></li>
+<li><p>Determinați un interval centrat în <span class="math inline">\(\mu\)</span> care conține numărul zilnic de cereri cu probabilitatea de cel puțin <span class="math inline">\(0.95\)</span>.</p></li>
+<li><p><em>Dimensionare.</em> Ce capacitate zilnică <span class="math inline">\(c\)</span> garantează că <span class="math inline">\(\PP(X&gt;c)\le0.01\)</span>, oricare ar fi repartiția lui <span class="math inline">\(X\)</span>? Comparați cu valoarea care ar fi suficientă dacă am ști că <span class="math inline">\(X\)</span> este repartizată normal.</p></li>
+<li><p>Arătați că variabila <span class="math inline">\(Y\)</span> care ia valoarea <span class="math inline">\(18\,000\)</span> cu probabilitatea <span class="math inline">\(\frac1{17}\)</span> și valoarea <span class="math inline">\(11\,625\)</span> cu probabilitatea <span class="math inline">\(\frac{16}{17}\)</span> are media <span class="math inline">\(12\,000\)</span> și abaterea standard <span class="math inline">\(1500\)</span>. Ce concluzie trageți? Comparați în R trei repartiții cu această medie și această abatere standard.</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (a), (b), (d), (e) — completați locurile marcate cu <code>___</code> (cele trei repartiții: normala, uniforma pe <span class="math inline">\([\mu-h,\mu+h]\)</span> cu abaterea standard <span class="math inline">\(\sigma\)</span> și repartiția cu două valori de la (e)):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>mu <span class="ot">&lt;-</span> <span class="dv">12000</span>; sigma <span class="ot">&lt;-</span> <span class="dv">1500</span>; prag <span class="ot">&lt;-</span> <span class="dv">18000</span>; a <span class="ot">&lt;-</span> prag <span class="sc">-</span> mu</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Markov =</span> ___, <span class="at">Cebisev =</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> a<span class="sc">^</span><span class="dv">2</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cantelli =</span> ___)                                    <span class="co"># marginile (a), (b)</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> ___                              <span class="co"># Unif(mu - h, mu + h) are sd = sigma</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">c</span>(mu <span class="sc">-</span> sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> a, mu <span class="sc">+</span> a)      <span class="co"># cele două valori ale lui Y</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">c</span>(a<span class="sc">^</span><span class="dv">2</span>, sigma<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (sigma<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> a<span class="sc">^</span><span class="dv">2</span>)               <span class="co"># probabilitățile lor</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">normala =</span> ___,                                     <span class="co"># P(X &gt;= 18000), exact</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">uniforma =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">punif</span>(prag, mu <span class="sc">-</span> h, mu <span class="sc">+</span> h), <span class="at">doua_valori =</span> q[<span class="dv">2</span>])</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Cantelli =</span> ___, <span class="at">Cebisev =</span> ___,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">normala =</span> ___)                                     <span class="co"># capacitățile (d)</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">702</span>)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fl">1e5</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>zile <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">normala =</span> <span class="fu">rnorm</span>(B, mu, sigma),</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>             <span class="at">uniforma =</span> <span class="fu">runif</span>(B, mu <span class="sc">-</span> h, mu <span class="sc">+</span> h),</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>             <span class="at">doua_valori =</span> ___)                      <span class="co"># B zile, cu sample</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(zile, <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">medie =</span> <span class="fu">mean</span>(x), <span class="at">sd =</span> <span class="fu">sd</span>(x)))</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(zile, <span class="cf">function</span>(x) <span class="fu">c</span>(<span class="at">P_interval =</span> <span class="fu">mean</span>(___),   <span class="co"># intervalul de la (c)</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>                           <span class="at">P_prag =</span> <span class="fu">mean</span>(x <span class="sc">&gt;=</span> prag)))</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Aplicăm acum inegalitatea lui Cebîșev mediei unui eșantion. Întrebarea „câte observații sunt necesare?” apare în sondaje, în testarea programelor și — după cum vom vedea în <a href="#sec-s07-lnm" class="quarto-xref">Secțiunea&nbsp;3</a> — în orice simulare.</p>
+<div id="box-exr-s07-n-necesar" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 3</span> <span class="curs-box-name">(Câte observații sunt necesare?)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> O echipă vrea să estimeze proporția necunoscută <span class="math inline">\(p\)</span> a utilizatorilor care folosesc o funcție nouă a unei aplicații. Alege la întâmplare, independent, <span class="math inline">\(n\)</span> utilizatori și notează cu <span class="math inline">\(\Xbar\)</span> proporția celor care folosesc funcția (frecvența relativă). Se cere ca estimarea să aibă <strong>precizia</strong> <span class="math inline">\(\varepsilon\)</span> cu <strong>încrederea</strong> <span class="math inline">\(1-\delta\)</span>, adică <span class="math inline">\(\PP\big(|\Xbar-p|\ge\varepsilon\big)\le\delta\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Arătați, cu inegalitatea lui Cebîșev, că este suficient ca <span class="math inline">\(n\ge\frac{1}{4\varepsilon^2\delta}\)</span>. Calculați <span class="math inline">\(n\)</span> pentru <span class="math inline">\(\varepsilon=0.02\)</span> și <span class="math inline">\(\delta=0.05\)</span>.</p></li>
+<li><p>Folosind aproximarea normală a lui <span class="math inline">\(\Xbar\)</span> (Teorema Limită Centrală), arătați că este suficient, aproximativ, ca <span class="math inline">\(n\ge\big(\frac{z_{1-\delta/2}}{2\varepsilon}\big)^2\)</span>.</p></li>
+<li><p>Folosind inegalitatea lui Hoeffding din breviar, arătați că este suficient ca <span class="math inline">\(n\ge\frac{\ln(2/\delta)}{2\varepsilon^2}\)</span>.</p></li>
+<li><p>În R: scrieți funcția <code>n_necesar(eps, delta)</code>, care întoarce cele trei valori. Cum depinde <span class="math inline">\(n\)</span> de <span class="math inline">\(\varepsilon\)</span> și de <span class="math inline">\(\delta\)</span>?</p></li>
+<li><p>În R: care este încrederea <em>reală</em>, <span class="math inline">\(\PP(|\Xbar-p|&lt;\varepsilon)\)</span>, pentru cele trei valori ale lui <span class="math inline">\(n\)</span> de la (a)–(c)? Calculați-o exact și prin simulare, pentru <span class="math inline">\(p=0.5\)</span> și pentru <span class="math inline">\(p=0.1\)</span>.</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (d), (e) — completați locurile marcate cu <code>___</code> (<code>ceiling</code> rotunjește în sus, <code>qnorm(1 - delta / 2)</code> este cuantila <span class="math inline">\(z_{1-\delta/2}\)</span>; funcțiile <code>n_necesar</code> și <code>incredere</code> vor fi folosite și în Exercițiul <a href="#box-exr-s07-frecventa" class="curs-ref">5</a> și în temă):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>n_necesar <span class="ot">&lt;-</span> <span class="cf">function</span>(eps, delta) {</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">Cebisev   =</span> <span class="fu">ceiling</span>(___),</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">TLC       =</span> <span class="fu">ceiling</span>(___),</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">Hoeffding =</span> <span class="fu">ceiling</span>(___))</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">eps_0.02 =</span> <span class="fu">n_necesar</span>(<span class="fl">0.02</span>, <span class="fl">0.05</span>), <span class="at">eps_0.01 =</span> <span class="fu">n_necesar</span>(<span class="fl">0.01</span>, <span class="fl">0.05</span>))</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">sapply</span>(<span class="fu">c</span>(<span class="at">delta_0.05 =</span> <span class="fl">0.05</span>, <span class="at">delta_0.01 =</span> <span class="fl">0.01</span>, <span class="at">delta_0.001 =</span> <span class="fl">0.001</span>),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>       n_necesar, <span class="at">eps =</span> <span class="fl">0.02</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>incredere <span class="ot">&lt;-</span> <span class="cf">function</span>(n, p, eps) {    <span class="co"># P(|S/n - p| &lt; eps), S ~ Bin(n, p)</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>n</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">sum</span>(___)                            <span class="co"># dbinom pentru valorile k bune</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">n_necesar</span>(<span class="fl">0.02</span>, <span class="fl">0.05</span>)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">703</span>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">rbind</span>(<span class="at">exact_p_0.5 =</span> <span class="fu">sapply</span>(nn, incredere, <span class="at">p =</span> <span class="fl">0.5</span>, <span class="at">eps =</span> <span class="fl">0.02</span>),</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>      <span class="at">simulat_p_0.5 =</span> <span class="fu">sapply</span>(nn, <span class="cf">function</span>(n)</span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mean</span>(___)),                   <span class="co"># 10^5 valori ale lui S, cu rbinom</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">exact_p_0.1 =</span> <span class="fu">sapply</span>(nn, incredere, <span class="at">p =</span> <span class="fl">0.1</span>, <span class="at">eps =</span> <span class="fl">0.02</span>))</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-s07-lnm" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Legea Numerelor Mari</h1>
+<p>Legea Numerelor Mari (LNM) este teorema din spatele tuturor simulărilor de până acum: media aritmetică a unui număr mare de observații independente este apropiată de media teoretică. O privim întâi „la lucru”, pe mediile curente ale unor șiruri simulate, apoi o folosim pentru a măsura precizia unei probabilități estimate prin simulare, vedem ce se întâmplă când ipotezele ei nu sunt îndeplinite și încheiem cu o primă integrală calculată prin simulare.</p>
+<div id="box-exr-s07-medii-curente" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 4</span> <span class="curs-box-name">(Medii curente: zarul și timpul de răspuns)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Considerăm două șiruri de variabile aleatoare independente: <span class="math inline">\(X_1,X_2,\dots\)</span>, rezultatele aruncărilor unui zar echilibrat, și <span class="math inline">\(T_1,T_2,\dots\)</span>, timpii de răspuns (în secunde) ai unui server, cu <span class="math inline">\(T_i\sim\Exp(\lambda)\)</span>, <span class="math inline">\(\lambda=\frac12\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați media și varianța unei observații din fiecare șir. Spre ce valori tind mediile <span class="math inline">\(\Xbar\)</span> și <span class="math inline">\(\bar T_n\)</span>? Care sunt media și abaterea standard ale lui <span class="math inline">\(\bar X_{100}\)</span> și <span class="math inline">\(\bar T_{100}\)</span>?</p></li>
+<li><p>Mărginiți, cu inegalitatea lui Cebîșev, <span class="math inline">\(\PP(|\Xbar-3.5|\ge0.1)\)</span> și <span class="math inline">\(\PP(|\bar T_n-2|\ge0.1)\)</span>. Pentru ce valori ale lui <span class="math inline">\(n\)</span> marginea este cel mult <span class="math inline">\(0.05\)</span>?</p></li>
+<li><p>În R: reprezentați, pentru fiecare șir, câte <span class="math inline">\(5\)</span> traiectorii ale mediilor curente, împreună cu limita și cu banda „limita <span class="math inline">\(\pm\,0.1\)</span>”.</p></li>
+<li><p>În R: estimați <span class="math inline">\(\PP(|\Xbar-3.5|\ge0.1)\)</span> și <span class="math inline">\(\PP(|\bar T_n-2|\ge0.1)\)</span> pentru <span class="math inline">\(n\in\{100,1000,5834\}\)</span>, simulând câte <span class="math inline">\(B=2000\)</span> de eșantioane, și comparați cu marginea de la (b).</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (c), (d) — completați locurile marcate cu <code>___</code> (<code>deseneaza</code> primește un generator — o funcție care întoarce <code>n</code> valori simulate —, limita <code>mu</code> și un titlu și trasează cinci traiectorii, pe axa <span class="math inline">\(n\)</span> logaritmică; funcțiile <code>medii_curente</code> și <code>deseneaza</code> vor fi folosite și în Exercițiul <a href="#box-exr-s07-cozi-grele" class="curs-ref">6</a>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>medii_curente <span class="ot">&lt;-</span> <span class="cf">function</span>(x) ___                 <span class="co"># media primelor n valori, n = 1, 2, ...</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>deseneaza <span class="ot">&lt;-</span> <span class="cf">function</span>(genereaza, mu, titlu, <span class="at">n =</span> <span class="dv">5000</span>, <span class="at">raza =</span> <span class="fl">1.5</span>) {</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  i <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">0</span>, <span class="fu">log10</span>(n), <span class="at">length.out =</span> <span class="dv">300</span>)))</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="cn">NULL</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">1</span>, n), <span class="at">ylim =</span> mu <span class="sc">+</span> <span class="fu">c</span>(<span class="sc">-</span>raza, raza), <span class="at">log =</span> <span class="st">"x"</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>       <span class="at">xlab =</span> <span class="st">"n"</span>, <span class="at">ylab =</span> <span class="st">"media primelor n valori"</span>, <span class="at">main =</span> titlu)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>)                                 <span class="co"># cinci traiectorii</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">lines</span>(i, <span class="fu">medii_curente</span>(<span class="fu">genereaza</span>(n))[i], <span class="at">col =</span> j)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> mu, <span class="at">lty =</span> <span class="dv">2</span>)                        <span class="co"># limita</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h =</span> ___, <span class="at">lty =</span> <span class="dv">3</span>)                       <span class="co"># banda mu +/- 0.1</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">704</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="fu">deseneaza</span>(<span class="cf">function</span>(n) ___, <span class="fl">3.5</span>, <span class="st">"zar"</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="fu">deseneaza</span>(<span class="cf">function</span>(n) ___, <span class="dv">2</span>, <span class="st">"Exp(1/2)"</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">714</span>)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="dv">2000</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>abatere <span class="ot">&lt;-</span> <span class="cf">function</span>(n) {            <span class="co"># P(|media - mu| &gt;= 0.1), estimată</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  zar  <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(<span class="fu">matrix</span>(___, B))  <span class="co"># B eșantioane de volum n, câte unul pe linie</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  expo <span class="ot">&lt;-</span> ___</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">n =</span> n,</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">zar =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(zar <span class="sc">-</span> <span class="fl">3.5</span>) <span class="sc">&gt;=</span> <span class="fl">0.1</span>), <span class="at">Ceb_zar =</span> <span class="fu">min</span>(<span class="dv">1</span>, ___),</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">expo =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(expo <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">&gt;=</span> <span class="fl">0.1</span>), <span class="at">Ceb_exp =</span> <span class="fu">min</span>(<span class="dv">1</span>, ___))</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">t</span>(<span class="fu">sapply</span>(<span class="fu">c</span>(<span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">5834</span>), abatere)), <span class="dv">3</span>)</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>O probabilitate este media unui indicator, deci frecvența relativă a unui eveniment este un caz particular de medie a unui eșantion. Putem așadar răspunde la o întrebare rămasă deschisă din primele laboratoare: câte zecimale ale unei probabilități estimate prin simulare sunt de încredere?</p>
+<div id="box-exr-s07-frecventa" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 5</span> <span class="curs-box-name">(Cât de precisă este o probabilitate estimată prin simulare?)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> În Seminarele 1 și 2 am estimat probabilitatea <span class="math inline">\(p=\PP(A)\)</span> a unui eveniment repetând experimentul de <span class="math inline">\(B\)</span> ori și calculând frecvența relativă a lui <span class="math inline">\(A\)</span>. Fie <span class="math inline">\(I_1,\dots,I_B\)</span> indicatorii realizării lui <span class="math inline">\(A\)</span> în cele <span class="math inline">\(B\)</span> repetări independente și <span class="math inline">\(f_B=\frac1B(I_1+\dots+I_B)\)</span> frecvența relativă. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați <span class="math inline">\(\E[f_B]\)</span> și <span class="math inline">\(\Var(f_B)\)</span>. De ce <span class="math inline">\(f_B\to p\)</span> când <span class="math inline">\(B\to\infty\)</span>?</p></li>
+<li><p>Arătați că, oricare ar fi <span class="math inline">\(p\)</span>, cu probabilitatea de cel puțin <span class="math inline">\(0.95\)</span> avem <span class="math inline">\(|f_B-p|&lt;\dfrac{2.24}{\sqrt B}\)</span>. Evaluați această <strong>marjă de eroare</strong> pentru <span class="math inline">\(B=10^4\)</span> și <span class="math inline">\(B=10^5\)</span> și comparați cu marja dată de Teorema Limită Centrală.</p></li>
+<li><p>Câte repetări sunt necesare pentru ca estimarea să aibă trei zecimale exacte (precizia <span class="math inline">\(\varepsilon=0.0005\)</span>) cu încrederea <span class="math inline">\(0.95\)</span>?</p></li>
+<li><p>În R: pentru problema zilelor de naștere cu <span class="math inline">\(23\)</span> de persoane (Exercițiul <a href="01-evenimente-numarare-R.html#box-exr-s01-zile" class="curs-ref">9 din Seminarul 1</a>), reprezentați frecvențele relative curente, împreună cu valoarea exactă și cu marja de la (b).</p></li>
+<li><p>În R: repetați de <span class="math inline">\(M=500\)</span> de ori estimarea, de fiecare dată cu <span class="math inline">\(B=400\)</span> de repetări. Ce proporție dintre cele <span class="math inline">\(500\)</span> de estimări respectă marja de la (b)?</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (d), (e) — completați locurile marcate cu <code>___</code> (fiecare linie a matricei <code>zile</code> este o grupă de <span class="math inline">\(23\)</span> de persoane; <code>apply(zile, 1, f)</code> aplică funcția <code>f</code> fiecărei linii; <code>n_necesar</code> este funcția din Exercițiul <a href="#box-exr-s07-n-necesar" class="curs-ref">3</a>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">705</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> ___                                   <span class="co"># valoarea exactă</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fl">1e4</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>zile <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="dv">365</span>, <span class="dv">23</span> <span class="sc">*</span> B, <span class="at">replace =</span> <span class="cn">TRUE</span>), B)   <span class="co"># B grupe</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>I <span class="ot">&lt;-</span> <span class="fu">apply</span>(zile, <span class="dv">1</span>, <span class="cf">function</span>(z) ___)       <span class="co"># există două zile egale?</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> ___                                   <span class="co"># frecvențele relative curente</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exact =</span> p, <span class="at">f_100 =</span> f[<span class="dv">100</span>], <span class="at">f_1000 =</span> f[<span class="dv">1000</span>], <span class="at">f_10000 =</span> f[B])</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="fu">n_necesar</span>(<span class="fl">0.0005</span>, <span class="fl">0.05</span>)                    <span class="co"># (c): repetări necesare</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">unique</span>(<span class="fu">round</span>(<span class="dv">10</span><span class="sc">^</span><span class="fu">seq</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="at">length.out =</span> <span class="dv">300</span>)))</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(n, f[n], <span class="at">type =</span> <span class="st">"l"</span>, <span class="at">log =</span> <span class="st">"x"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.3</span>, <span class="fl">0.7</span>),</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"numărul de repetări n"</span>, <span class="at">ylab =</span> <span class="st">"frecvența relativă"</span>)</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> p, <span class="at">lty =</span> <span class="dv">2</span>)                                   <span class="co"># valoarea exactă</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(n, p <span class="sc">+</span> ___, <span class="at">col =</span> <span class="st">"red"</span>)                           <span class="co"># marja de la (b)</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="fu">lines</span>(n, p <span class="sc">-</span> ___, <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">715</span>)                              <span class="co"># (e)</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="dv">500</span>; B <span class="ot">&lt;-</span> <span class="dv">400</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>zile <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">sample</span>(<span class="dv">365</span>, <span class="dv">23</span> <span class="sc">*</span> B <span class="sc">*</span> M, <span class="at">replace =</span> <span class="cn">TRUE</span>), B <span class="sc">*</span> M)</span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>I <span class="ot">&lt;-</span> <span class="fu">apply</span>(zile, <span class="dv">1</span>, <span class="cf">function</span>(z) <span class="fu">any</span>(<span class="fu">duplicated</span>(z)))</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>f <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(___)                         <span class="co"># M estimări, câte una pe linie</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">sd_estimari =</span> <span class="fu">sd</span>(f), <span class="at">sd_teoretic =</span> ___,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">in_Cebisev =</span> <span class="fu">mean</span>(___), <span class="at">in_TLC =</span> <span class="fu">mean</span>(___))</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(\E[f_B]=p\)</span> și <span class="math inline">\(\Var(f_B)=\frac{p(1-p)}{B}\)</span>; <span class="math inline">\(f_B\to p\)</span> din Legea Numerelor Mari (<span class="math inline">\(f_B\)</span> este media unui eșantion <span class="math inline">\(\Bern(p)\)</span>).</p></li>
+<li><p>(demonstrație, cu <span class="math inline">\(p(1-p)\le\frac14\)</span>) Marja este <span class="math inline">\(\frac{1}{2\sqrt{0.05\,B}}\approx\frac{2.24}{\sqrt B}\)</span>: <span class="math inline">\(0.0224\)</span> pentru <span class="math inline">\(B=10^4\)</span> și <span class="math inline">\(0.0071\)</span> pentru <span class="math inline">\(B=10^5\)</span>; cu TLC, <span class="math inline">\(\frac{0.98}{\sqrt B}\)</span>: <span class="math inline">\(0.0098\)</span>, respectiv <span class="math inline">\(0.0031\)</span>.</p></li>
+<li><p><span class="math inline">\(2\cdot10^7\)</span> de repetări cu inegalitatea lui Cebîșev și <span class="math inline">\(\approx3.84\cdot10^6\)</span> cu TLC.</p></li>
+<li><p><span class="math inline">\(p=1-\frac{365\cdot364\cdots343}{365^{23}}\approx0.5073\)</span>; frecvența relativă curentă se apropie de <span class="math inline">\(0.5073\)</span> și rămâne între curbele <span class="math inline">\(p\pm\frac{2.24}{\sqrt n}\)</span>.</p></li>
+<li><p>Abaterea standard a celor <span class="math inline">\(500\)</span> de estimări este <span class="math inline">\(\approx0.025\)</span> (teoretic <span class="math inline">\(\sqrt{p(1-p)/400}\approx0.025\)</span>); marja lui Cebîșev (<span class="math inline">\(0.112\)</span>) este respectată de practic toate estimările, iar marja dată de TLC (<span class="math inline">\(0.049\)</span>) de <span class="math inline">\(\approx95\%\)</span> dintre ele.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Legea Numerelor Mari are o ipoteză: media trebuie să existe. Următorul exercițiu arată ce se întâmplă când ipoteza nu este îndeplinită și ce se întâmplă când media există, dar varianța este infinită.</p>
+<div id="box-exr-s07-cozi-grele" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 6</span> <span class="curs-box-name">(Când mediile nu se stabilizează: repartiții cu cozi grele)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Comparăm mediile curente pentru trei repartiții: (i) <span class="math inline">\(\Exp(\frac13)\)</span>, cu media <span class="math inline">\(3\)</span>; (ii) repartiția Pareto cu <span class="math inline">\(\PP(X&gt;x)=x^{-3/2}\)</span> pentru <span class="math inline">\(x\ge1\)</span> (un model pentru dimensiunile fișierelor transferate printr-o rețea: cele mai multe sunt mici, câteva sunt uriașe); (iii) repartiția Cauchy din Exemplul <a href="..\curs\04-va-continue.html#box-ex-k04-cauchy" class="curs-ref">8 din Cursul 4</a>, cu densitatea <span class="math inline">\(f(x)=\frac{1}{\pi(1+x^2)}\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Pentru repartiția Pareto: determinați densitatea și arătați că <span class="math inline">\(\E[X]=3\)</span>, dar <span class="math inline">\(\E[X^2]=\infty\)</span>. Se aplică Legea Numerelor Mari? Dar marginea dată de inegalitatea lui Cebîșev?</p></li>
+<li><p>Arătați că, dacă <span class="math inline">\(U\sim\Unif(0,1)\)</span>, atunci <span class="math inline">\(U^{-2/3}\)</span> are repartiția Pareto de la (ii).</p></li>
+<li><p>Pentru repartiția Cauchy se poate arăta că media <span class="math inline">\(\Xbar\)</span> a <span class="math inline">\(n\)</span> observații independente are <strong>aceeași</strong> repartiție Cauchy, oricare ar fi <span class="math inline">\(n\)</span> (<a href="..\curs\07-teoreme-limita.html" class="curs-ref">Cursul 7</a>). Calculați <span class="math inline">\(\PP(|\Xbar|&gt;1)\)</span>. Ce concluzie trageți?</p></li>
+<li><p>În R: reprezentați câte <span class="math inline">\(5\)</span> traiectorii ale mediilor curente, cu <span class="math inline">\(n=10^5\)</span>, pentru cele trei repartiții.</p></li>
+<li><p>În R: estimați <span class="math inline">\(\PP(|\Xbar-3|&gt;0.5)\)</span> pentru (i) și (ii) și <span class="math inline">\(\PP(|\Xbar|&gt;1)\)</span> pentru (iii), cu <span class="math inline">\(n=100\)</span> și <span class="math inline">\(n=10^4\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(f(x)=\frac32x^{-5/2}\)</span> pentru <span class="math inline">\(x\ge1\)</span>; <span class="math inline">\(\E[X]=3\)</span> și <span class="math inline">\(\E[X^2]=\infty\)</span>. Legea Numerelor Mari (forma tare) se aplică, deci <span class="math inline">\(\Xbar\to3\)</span>; marginea <span class="math inline">\(\frac{\sigma^2}{n\varepsilon^2}\)</span> nu se aplică (<span class="math inline">\(\sigma^2=\infty\)</span>).</p></li>
+<li><p>(demonstrație) <span class="math inline">\(\PP\big(U^{-2/3}&gt;x\big)=\PP\big(U&lt;x^{-3/2}\big)=x^{-3/2}\)</span> pentru <span class="math inline">\(x\ge1\)</span>.</p></li>
+<li><p><span class="math inline">\(\PP(|\Xbar|&gt;1)=\frac12\)</span>, oricare ar fi <span class="math inline">\(n\)</span>: <span class="math inline">\(\Xbar\)</span> nu se apropie de nicio constantă; repartiția Cauchy nu are medie, deci ipoteza LNM nu este îndeplinită.</p></li>
+<li><p>Pentru <span class="math inline">\(\Exp(\frac13)\)</span> traiectoriile se strâng repede în jurul lui <span class="math inline">\(3\)</span>; pentru repartiția Pareto se apropie de <span class="math inline">\(3\)</span>, dar cu salturi; pentru repartiția Cauchy nu se stabilizează.</p></li>
+<li><p>Pentru <span class="math inline">\(n=100\)</span>: <span class="math inline">\(\approx0.09\)</span> (exponențială), <span class="math inline">\(\approx0.46\)</span> (Pareto), <span class="math inline">\(\approx0.5\)</span> (Cauchy); pentru <span class="math inline">\(n=10^4\)</span>: <span class="math inline">\(\approx0\)</span>, <span class="math inline">\(\approx0.02\)</span>, respectiv <span class="math inline">\(\approx0.5\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Ultima aplicație a Legii Numerelor Mari din această ședință este calculul aproximativ al unei integrale: dacă <span class="math inline">\(U\sim\Unif(0,1)\)</span>, atunci <span class="math inline">\(\E[g(U)]=\int_0^1g(x)\dd x\)</span>, deci integrala se poate estima prin media valorilor <span class="math inline">\(g(U_i)\)</span>. Metodele de acest tip — <strong>metodele Monte Carlo</strong> — sunt tema Seminarul 8.</p>
+<div id="box-exr-s07-monte-carlo" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 7</span> <span class="curs-box-name">(O integrală calculată prin simulare)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Vrem să aproximăm <span class="math inline">\(I=\displaystyle\int_0^1\frac{\dd x}{1+x}=\ln2\approx0.6931\)</span> prin metoda mediei din Secțiunea <a href="..\curs\07-teoreme-limita.html#sec-k07-lnm" class="curs-ref">5 din Cursul 7</a>: generăm <span class="math inline">\(U_1,\dots,U_n\)</span> independente, repartizate <span class="math inline">\(\Unif(0,1)\)</span>, și calculăm <span class="math inline">\(\hat I_n=\frac1n\sum_{i=1}^ng(U_i)\)</span>, unde <span class="math inline">\(g(x)=\frac{1}{1+x}\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Arătați că <span class="math inline">\(\E[g(U_1)]=\ln2\)</span> și că <span class="math inline">\(\hat I_n\to\ln2\)</span>.</p></li>
+<li><p>Calculați <span class="math inline">\(\Var\big(g(U_1)\big)\)</span>. Ce margine pentru această varianță se obține, fără niciun calcul, din Propoziția <a href="..\curs\07-teoreme-limita.html#box-prop-k07-var-ab" class="curs-ref">6 din Cursul 7</a>?</p></li>
+<li><p>Câte puncte sunt necesare pentru ca <span class="math inline">\(|\hat I_n-\ln2|&lt;0.01\)</span> cu probabilitatea de cel puțin <span class="math inline">\(0.95\)</span>? Răspundeți cu inegalitatea lui Cebîșev și cu Teorema Limită Centrală.</p></li>
+<li><p>Metoda „hit or miss” (Exercițiul <a href="..\curs\07-teoreme-limita.html#box-exr-k07-pi" class="curs-ref">11 din Cursul 7</a>) ar folosi puncte <span class="math inline">\((U_i,V_i)\)</span> uniforme în pătratul <span class="math inline">\([0,1]^2\)</span> și proporția celor aflate sub graficul lui <span class="math inline">\(g\)</span>. Comparați varianțele celor două metode.</p></li>
+<li><p>Verificați în R.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p>(demonstrație) <span class="math inline">\(\E[g(U_1)]=\int_0^1\frac{\dd u}{1+u}=\ln2\)</span>, iar <span class="math inline">\(\hat I_n\to\ln2\)</span> din Legea Numerelor Mari.</p></li>
+<li><p><span class="math inline">\(\Var\big(g(U_1)\big)=\frac12-(\ln2)^2\approx0.0195\)</span>; marginea fără calcul: <span class="math inline">\(g\)</span> ia valori în <span class="math inline">\(\big[\frac12,1\big]\)</span>, deci <span class="math inline">\(\Var\big(g(U_1)\big)\le\frac1{16}=0.0625\)</span>.</p></li>
+<li><p>Cebîșev: <span class="math inline">\(n\ge3910\)</span>; TLC: <span class="math inline">\(n\ge751\)</span>.</p></li>
+<li><p>Indicatorul „hit or miss” are varianța <span class="math inline">\(\ln2\,(1-\ln2)\approx0.2127\)</span>, de aproximativ <span class="math inline">\(11\)</span> ori mai mare: metoda mediei are nevoie de <span class="math inline">\(11\)</span> ori mai puține puncte.</p></li>
+<li><p>Ambele estimări sunt apropiate de <span class="math inline">\(\ln2\approx0.6931\)</span>, iar varianțele empirice de <span class="math inline">\(0.0195\)</span> și <span class="math inline">\(0.2127\)</span>; cu <span class="math inline">\(n=751\)</span> eroarea este sub <span class="math inline">\(0.01\)</span> în <span class="math inline">\(\approx95\%\)</span> din repetări, cu <span class="math inline">\(n=3910\)</span> practic întotdeauna.</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-s07-tlc" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Teorema Limită Centrală</h1>
+<p>Legea Numerelor Mari spune <em>că</em> media <span class="math inline">\(\Xbar\)</span> se apropie de <span class="math inline">\(\mu\)</span>; Teorema Limită Centrală (TLC) spune <em>cum</em> fluctuează în jurul lui <span class="math inline">\(\mu\)</span>: abaterea <span class="math inline">\(\Xbar-\mu\)</span> este de ordinul <span class="math inline">\(\frac{\sigma}{\sqrt n}\)</span> și, împărțită la această valoare, are aproximativ repartiția <span class="math inline">\(\Norm(0,1)\)</span> — oricare ar fi repartiția observațiilor. Am folosit deja această aproximare ca „anticipare” în Exercițiile <a href="#box-exr-s07-n-necesar" class="curs-ref">3</a>, <a href="#box-exr-s07-frecventa" class="curs-ref">5</a> și <a href="#box-exr-s07-monte-carlo" class="curs-ref">7</a>; acum o vedem la lucru și îi măsurăm calitatea, mai întâi pentru o repartiție simetrică, apoi pentru una asimetrică.</p>
+<div id="box-exr-s07-tlc-uniforme" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 8</span> <span class="curs-box-name">(Suma de variabile uniforme și generatorul celor 12 uniforme)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Fie <span class="math inline">\(U_1,U_2,\dots\)</span> variabile aleatoare independente, repartizate <span class="math inline">\(\Unif(0,1)\)</span>, <span class="math inline">\(S_n=U_1+\dots+U_n\)</span> și <span class="math inline">\(Z_n\)</span> suma standardizată. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați <span class="math inline">\(\E[S_n]\)</span> și <span class="math inline">\(\Var(S_n)\)</span> și scrieți expresia lui <span class="math inline">\(Z_n\)</span>. Ce observați pentru <span class="math inline">\(n=12\)</span>?</p></li>
+<li><p>Între ce valori se află <span class="math inline">\(Z_n\)</span>? Poate avea <span class="math inline">\(Z_n\)</span> exact repartiția normală?</p></li>
+<li><p>Aproximați, cu Teorema Limită Centrală, <span class="math inline">\(\PP(S_{12}&gt;8)\)</span> și <span class="math inline">\(\PP(5\le S_{12}\le7)\)</span>.</p></li>
+<li><p>În R: scrieți o funcție care simulează <span class="math inline">\(B\)</span> valori ale sumei standardizate și reprezentați histogramele lui <span class="math inline">\(Z_n\)</span> pentru <span class="math inline">\(n\in\{1,2,5,12,30\}\)</span>, împreună cu densitatea <span class="math inline">\(\Norm(0,1)\)</span>.</p></li>
+<li><p>În R: estimați prin simulare <span class="math inline">\(\PP(Z_n&gt;2)\)</span> și <span class="math inline">\(\PP(|Z_n|\le1)\)</span> pentru fiecare <span class="math inline">\(n\)</span> și comparați cu aproximarea normală.</p></li>
+<li><p>În R: scrieți funcția <code>rnorm12(B)</code>, care generează <span class="math inline">\(B\)</span> numere aproximativ normale adunând câte <span class="math inline">\(12\)</span> numere uniforme, și verificați calitatea generatorului.</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (d)–(f) — completați locurile marcate cu <code>___</code> (<code>suma_std</code> primește un generator <code>rgen</code>, cu media <code>mu</code> și abaterea standard <code>sigma</code> ale unei observații, și va fi folosită și în Exercițiul <a href="#box-exr-s07-tlc-exp" class="curs-ref">9</a> și în temă):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>suma_std <span class="ot">&lt;-</span> <span class="cf">function</span>(n, B, rgen, mu, sigma) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  S <span class="ot">&lt;-</span> ___                                <span class="co"># B sume a câte n valori (matrix, rowSums)</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  ___                                     <span class="co"># standardizare</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">708</span>)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">5</span>, <span class="dv">12</span>, <span class="dv">30</span>)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">sapply</span>(nn, suma_std, <span class="at">B =</span> <span class="fl">1e5</span>, <span class="at">rgen =</span> runif, <span class="at">mu =</span> ___,</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">sigma =</span> ___)                  <span class="co"># coloana j: 10^5 valori ale Z_n</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">5</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">0.5</span>), <span class="at">cex =</span> <span class="fl">0.7</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>) {</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(Z[, j], <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.45</span>),</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, nn[j]), <span class="at">xlab =</span> <span class="st">"z"</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  ___                                     <span class="co"># densitatea N(0, 1), peste histogramă</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">n =</span> nn, <span class="at">P_peste_2 =</span> ___, <span class="at">P_sub_1 =</span> ___,     <span class="co"># pe coloane: colMeans</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>            <span class="at">maxim =</span> <span class="fu">apply</span>(<span class="fu">abs</span>(Z), <span class="dv">2</span>, max)), <span class="dv">4</span>)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">TLC_peste_2 =</span> ___, <span class="at">TLC_sub_1 =</span> ___)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>rnorm12 <span class="ot">&lt;-</span> <span class="cf">function</span>(B) ___                <span class="co"># (f): 12 uniforme pe fiecare linie</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">718</span>)</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">rnorm12</span>(<span class="fl">1e5</span>)</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">medie =</span> <span class="fu">mean</span>(z), <span class="at">sd =</span> <span class="fu">sd</span>(z), <span class="at">P_peste_2 =</span> <span class="fu">mean</span>(z <span class="sc">&gt;</span> <span class="dv">2</span>),</span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">P_peste_3 =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(z) <span class="sc">&gt;</span> <span class="dv">3</span>))</span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(z[<span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>], <span class="at">pch =</span> <span class="dv">20</span>, <span class="at">cex =</span> <span class="fl">0.5</span>); <span class="fu">qqline</span>(z[<span class="dv">1</span><span class="sc">:</span><span class="dv">2000</span>], <span class="at">col =</span> <span class="st">"red"</span>)</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<p>Repartiția uniformă este simetrică și nu are cozi. Regula practică „<span class="math inline">\(n\ge30\)</span>” sugerează că un număr de termeni de acest ordin este suficient pentru orice repartiție; următorul exercițiu pune la încercare această regulă pentru o repartiție asimetrică.</p>
+<div id="box-exr-s07-tlc-exp" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 9</span> <span class="curs-box-name">(O repartiție asimetrică: cât de mare trebuie să fie n?)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> Un server procesează cererile una după alta. Timpii de procesare sunt independenți, repartizați <span class="math inline">\(\Exp(\lambda)\)</span> cu <span class="math inline">\(\lambda=5\)</span> (în medie <span class="math inline">\(0.2\)</span> secunde pe cerere). Fie <span class="math inline">\(T_n\)</span> timpul total necesar pentru <span class="math inline">\(n\)</span> cereri. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați <span class="math inline">\(\E[T_n]\)</span> și abaterea standard a lui <span class="math inline">\(T_n\)</span>. Aproximați, cu Teorema Limită Centrală, <span class="math inline">\(\PP(T_{30}&gt;8)\)</span>.</p></li>
+<li><p>Repartiția exactă a lui <span class="math inline">\(T_n\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span> (Exemplul <a href="..\curs\06-vectori-aleatori.html#box-ex-k06-sume-exp" class="curs-ref">22 din Cursul 6</a>); în R, funcția ei de repartiție este <code>pgamma(t, n, lambda)</code>. Comparați aproximarea de la (a) cu valoarea exactă.</p></li>
+<li><p>În R: reprezentați histogramele sumei standardizate <span class="math inline">\(Z_n\)</span> pentru <span class="math inline">\(n\in\{5,30,100\}\)</span>, folosind funcția <code>suma_std</code> din Exercițiul <a href="#box-exr-s07-tlc-uniforme" class="curs-ref">8</a>.</p></li>
+<li><p>În R: calculați exact <span class="math inline">\(\PP(Z_n&gt;2)\)</span>, <span class="math inline">\(\PP(Z_n&lt;-2)\)</span> și <span class="math inline">\(\PP(|Z_n|\le1)\)</span> pentru <span class="math inline">\(n\in\{5,30,100,1000\}\)</span> și comparați cu valorile normale. Cât de mare trebuie să fie <span class="math inline">\(n\)</span>?</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (b)–(d) — completați locurile marcate cu <code>___</code> (<code>suma_std</code> este funcția din Exercițiul <a href="#box-exr-s07-tlc-uniforme" class="curs-ref">8</a>; evenimentul <span class="math inline">\(\{Z_n\le z\}\)</span> este <span class="math inline">\(\{T_n\le\frac{n+z\sqrt n}{\lambda}\}\)</span>):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>lambda <span class="ot">&lt;-</span> <span class="dv">5</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">TLC =</span> ___,                                  <span class="co"># aproximarea de la (a)</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">exact =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pgamma</span>(<span class="dv">8</span>, <span class="dv">30</span>, lambda))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">709</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">30</span>, <span class="dv">100</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">sapply</span>(nn, suma_std, <span class="at">B =</span> <span class="fl">1e5</span>, <span class="at">rgen =</span> <span class="cf">function</span>(m) ___,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">mu =</span> ___, <span class="at">sigma =</span> ___)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">3</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="fl">0.5</span>), <span class="at">cex =</span> <span class="fl">0.75</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>) {</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">hist</span>(Z[, j], <span class="at">breaks =</span> <span class="dv">60</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>, <span class="dv">4</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>),</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"n ="</span>, nn[j]), <span class="at">xlab =</span> <span class="st">"z"</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">curve</span>(<span class="fu">dnorm</span>(x), <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">30</span>, <span class="dv">100</span>, <span class="dv">1000</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>pg <span class="ot">&lt;-</span> <span class="cf">function</span>(z) ___                         <span class="co"># P(Z_n &lt;= z), exact, cu pgamma</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="at">n =</span> n, <span class="at">dreapta =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pg</span>(<span class="dv">2</span>), <span class="at">stanga =</span> <span class="fu">pg</span>(<span class="sc">-</span><span class="dv">2</span>),</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">centru =</span> ___), <span class="dv">4</span>)</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">normala_cozi =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">pnorm</span>(<span class="dv">2</span>), <span class="at">normala_centru =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="dv">1</span>) <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="fu">colMeans</span>(Z <span class="sc">&gt;</span> <span class="dv">2</span>)                               <span class="co"># simulare, n = 5, 30, 100</span></span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(\E[T_n]=0.2\,n\)</span> și <span class="math inline">\(\sigma_{T_n}=0.2\sqrt n\)</span> (pentru <span class="math inline">\(n=30\)</span>: <span class="math inline">\(6\)</span> și <span class="math inline">\(\approx1.095\)</span>); <span class="math inline">\(\PP(T_{30}&gt;8)\approx1-\Phi(1.826)\approx0.0339\)</span>.</p></li>
+<li><p>Valoarea exactă este <span class="math inline">\(\approx0.0432\)</span>: aproximarea normală subestimează probabilitatea.</p></li>
+<li><p>Pentru <span class="math inline">\(n=5\)</span> histograma este vizibil asimetrică (vârful la stânga lui <span class="math inline">\(0\)</span>, coada din dreapta mai groasă decât cea normală, iar <span class="math inline">\(Z_n\ge-\sqrt n\)</span>); asimetria se reduce pentru <span class="math inline">\(n=30\)</span> și aproape dispare pentru <span class="math inline">\(n=100\)</span>.</p></li>
+<li><p>Pentru <span class="math inline">\(n=5,30,100,1000\)</span>: <span class="math inline">\(\PP(Z_n&gt;2)\approx0.041\)</span>, <span class="math inline">\(0.032\)</span>, <span class="math inline">\(0.028\)</span>, <span class="math inline">\(0.024\)</span>; <span class="math inline">\(\PP(Z_n&lt;-2)\approx0.0002\)</span>, <span class="math inline">\(0.012\)</span>, <span class="math inline">\(0.017\)</span>, <span class="math inline">\(0.021\)</span>; <span class="math inline">\(\PP(|Z_n|\le1)\approx0.701\)</span>, <span class="math inline">\(0.685\)</span>, <span class="math inline">\(0.684\)</span>, <span class="math inline">\(0.683\)</span>; valorile normale sunt <span class="math inline">\(0.0228\)</span> (fiecare coadă) și <span class="math inline">\(0.6827\)</span>. Pentru probabilitățile din zona centrală <span class="math inline">\(n\approx30\)</span> este suficient, pentru cele de coadă sunt necesare sute sau mii de termeni.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<p>Revenim la o repartiție simetrică, pentru o aplicație în care TLC, inegalitatea lui Cebîșev și simularea dau trei răspunsuri la aceeași întrebare.</p>
+<div id="box-exr-s07-rotunjire" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 10</span> <span class="curs-box-name">(Erori de rotunjire)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivo">Dacă timpul permite</span> Un program adună <span class="math inline">\(n=300\)</span> de sume de bani (numere reale), după ce fiecare a fost rotunjită la cel mai apropiat întreg. Presupunem că erorile de rotunjire <span class="math inline">\(E_i\)</span> (valoarea rotunjită minus valoarea exactă) sunt independente și repartizate <span class="math inline">\(\Unif(-0.5,0.5)\)</span>. Fie <span class="math inline">\(S_n=E_1+\dots+E_n\)</span> eroarea totalului. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați <span class="math inline">\(\E[S_{300}]\)</span> și abaterea standard a lui <span class="math inline">\(S_{300}\)</span>. Care este cea mai mare eroare posibilă?</p></li>
+<li><p>Mărginiți <span class="math inline">\(\PP(|S_{300}|&gt;10)\)</span> cu inegalitatea lui Cebîșev, apoi aproximați această probabilitate cu Teorema Limită Centrală.</p></li>
+<li><p>Determinați <span class="math inline">\(e\)</span> astfel încât <span class="math inline">\(\PP(|S_{300}|\le e)\approx0.99\)</span>. Ce valoare ar da inegalitatea lui Cebîșev?</p></li>
+<li><p><em>Problema inversă.</em> Câte numere pot fi adunate astfel încât eroarea totalului să fie cel mult <span class="math inline">\(5\)</span>, în valoare absolută, cu probabilitatea de aproximativ <span class="math inline">\(0.95\)</span>?</p></li>
+<li><p>Ce se schimbă dacă programul <strong>trunchiază</strong> fiecare sumă (păstrează partea întreagă) în loc să o rotunjească?</p></li>
+<li><p>Verificați în R, prin simulare, pornind de la sume „reale”.</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (f) — completați locurile marcate cu <code>___</code> (generăm <span class="math inline">\(B=10^4\)</span> liste a câte <span class="math inline">\(300\)</span> de sume „reale”, exponențiale cu media <span class="math inline">\(80\)</span> de lei, le rotunjim cu <code>round</code>, respectiv le trunchiem cu <code>floor</code>, și calculăm eroarea fiecărui total):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">710</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">300</span>; B <span class="ot">&lt;-</span> <span class="fl">1e4</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rexp</span>(n <span class="sc">*</span> B, <span class="dv">1</span> <span class="sc">/</span> <span class="dv">80</span>), B)        <span class="co"># B liste a câte n sume</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>er <span class="ot">&lt;-</span> ___                                  <span class="co"># erorile totalurilor: rotunjire</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>et <span class="ot">&lt;-</span> ___                                  <span class="co"># ... și trunchiere</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">medie =</span> <span class="fu">mean</span>(er), <span class="at">sd =</span> <span class="fu">sd</span>(er), <span class="at">P_peste_10 =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(er) <span class="sc">&gt;</span> <span class="dv">10</span>),</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">P_sub_e =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(er) <span class="sc">&lt;=</span> ___), <span class="at">maxim =</span> <span class="fu">max</span>(<span class="fu">abs</span>(er)))   <span class="co"># e de la (c)</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">TLC =</span> ___, <span class="at">Cebisev =</span> ___)                <span class="co"># valorile de la (b)</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">medie_trunchiere =</span> <span class="fu">mean</span>(et), <span class="at">sd_trunchiere =</span> <span class="fu">sd</span>(et))</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(er, <span class="at">breaks =</span> <span class="dv">40</span>, <span class="at">freq =</span> <span class="cn">FALSE</span>, <span class="at">main =</span> <span class="st">"eroarea totalului"</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"eroare"</span>, <span class="at">ylab =</span> <span class="st">""</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">curve</span>(___, <span class="at">add =</span> <span class="cn">TRUE</span>, <span class="at">col =</span> <span class="st">"red"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)              <span class="co"># densitatea normală</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">720</span>)                              <span class="co"># verificarea punctului (d)</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>n_d <span class="ot">&lt;-</span> ___                                 <span class="co"># valoarea de la (d)</span></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>S <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">matrix</span>(<span class="fu">runif</span>(n_d <span class="sc">*</span> <span class="fl">1e5</span>, <span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>), <span class="fl">1e5</span>))</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">P =</span> <span class="fu">mean</span>(<span class="fu">abs</span>(S) <span class="sc">&lt;=</span> <span class="dv">5</span>), <span class="at">TLC =</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="dv">5</span> <span class="sc">/</span> <span class="fu">sqrt</span>(n_d <span class="sc">/</span> <span class="dv">12</span>)) <span class="sc">-</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(\E[S_{300}]=0\)</span>, <span class="math inline">\(\Var(S_{300})=25\)</span>, <span class="math inline">\(\sigma_{S_{300}}=5\)</span>; cea mai mare eroare posibilă este <span class="math inline">\(150\)</span>.</p></li>
+<li><p>Cebîșev: <span class="math inline">\(\PP(|S_{300}|&gt;10)\le0.25\)</span>; TLC: <span class="math inline">\(\PP(|S_{300}|&gt;10)\approx2\big(1-\Phi(2)\big)\approx0.0455\)</span>.</p></li>
+<li><p><span class="math inline">\(e\approx5\cdot2.576\approx12.9\)</span>; inegalitatea lui Cebîșev ar da <span class="math inline">\(e=50\)</span>.</p></li>
+<li><p><span class="math inline">\(n\le12\cdot\big(\frac{5}{1.96}\big)^2\approx78.1\)</span>, deci cel mult <span class="math inline">\(78\)</span> de numere.</p></li>
+<li><p><span class="math inline">\(E_i\sim\Unif(-1,0)\)</span>, cu media <span class="math inline">\(-\frac12\)</span> și varianța <span class="math inline">\(\frac1{12}\)</span>: <span class="math inline">\(S_{300}\approx\Norm(-150,25)\)</span> — o eroare sistematică, de aproximativ <span class="math inline">\(-150\pm13\)</span>, care crește ca <span class="math inline">\(n\)</span>.</p></li>
+<li><p>Eroarea totalului la rotunjire are media <span class="math inline">\(\approx0\)</span> și abaterea standard <span class="math inline">\(\approx5\)</span>; frecvența evenimentului <span class="math inline">\(\{|S_{300}|&gt;10\}\)</span> este apropiată de <span class="math inline">\(0.0455\)</span>, aproximativ <span class="math inline">\(99\%\)</span> dintre totaluri au eroarea cel mult <span class="math inline">\(12.9\)</span>, iar cea mai mare eroare observată este de ordinul <span class="math inline">\(20\)</span>; la trunchiere, media erorii este <span class="math inline">\(\approx-150\)</span>, cu abaterea standard <span class="math inline">\(\approx5\)</span>. Pentru <span class="math inline">\(n=78\)</span>, eroarea este cel mult <span class="math inline">\(5\)</span> în <span class="math inline">\(\approx95\%\)</span> din cazuri.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box observatie">
+<div class="curs-box-title">
+Observație
+</div>
+<div class="curs-box-body">
+<p>Diferența dintre rotunjire și trunchiere nu este doar teoretică. Un exemplu des citat este cel al indicelui bursei din Vancouver: introdus în 1982 cu valoarea <span class="math inline">\(1000\)</span>, indicele era recalculat după fiecare tranzacție și trunchiat (nu rotunjit) la trei zecimale. După aproape doi ani ajunsese la aproximativ <span class="math inline">\(520\)</span>, deși valoarea calculată corect era de aproximativ <span class="math inline">\(1100\)</span>: mii de erori mici, toate de același semn, se adunaseră — exact situația de la punctul (e).</p>
+</div>
+</div>
+<p>Ultimul exercițiu al părții principale privește cel mai important caz particular al TLC: repartiția binomială, care este repartiția unei sume de variabile Bernoulli. Ne întoarcem totodată la problema dimensionării din Exercițiul <a href="#box-exr-s07-server" class="curs-ref">2</a>.</p>
+<div id="box-exr-s07-utilizatori" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 11</span> <span class="curs-box-name">(Abonați activi: aproximarea normală a binomialei și dimensionarea rețelei)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-nivs">La seminar</span> Un furnizor de internet are <span class="math inline">\(n=625\)</span> de abonați într-un cartier. La ora de vârf fiecare abonat este activ cu probabilitatea <span class="math inline">\(p=0.2\)</span>, independent de ceilalți. Fie <span class="math inline">\(X\)</span> numărul de abonați activi. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Care este repartiția lui <span class="math inline">\(X\)</span>? Calculați media și abaterea standard.</p></li>
+<li><p>Aproximați, fără și cu corecția de continuitate, <span class="math inline">\(\PP(X\le140)\)</span>, <span class="math inline">\(\PP(110\le X\le140)\)</span> și <span class="math inline">\(\PP(X=125)\)</span>.</p></li>
+<li><p>Rețeaua poate servi simultan cel mult <span class="math inline">\(c=150\)</span> de abonați activi. Aproximați probabilitatea de supraîncărcare, <span class="math inline">\(\PP(X&gt;150)\)</span>.</p></li>
+<li><p><em>Problema inversă.</em> Câți abonați poate avea furnizorul în cartier, cu aceeași capacitate <span class="math inline">\(c=150\)</span>, astfel încât probabilitatea de supraîncărcare să fie cel mult <span class="math inline">\(1\%\)</span>?</p></li>
+<li><p>În R: comparați aproximările cu valorile exacte (<code>pbinom</code>), rezolvați exact punctul (d) și determinați capacitatea necesară pentru <span class="math inline">\(625\)</span> de abonați; comparați cu capacitatea garantată de inegalitatea lui Cantelli (Exercițiul <a href="#box-exr-s07-server" class="curs-ref">2</a>).</p></li>
+</ol>
+</div>
+<p><span class="curs-tag curs-tag-lab">Laborator</span> Schelet de cod pentru (e) — completați locurile marcate cu <code>___</code> (funcția <code>aprox</code> calculează <span class="math inline">\(\PP(k_1\le X\le k_2)\)</span> exact și cu cele două aproximări):</p>
+<div class="cell" data-layout-align="center">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">625</span>; p <span class="ot">&lt;-</span> <span class="fl">0.2</span>; m <span class="ot">&lt;-</span> n <span class="sc">*</span> p; s <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(n <span class="sc">*</span> p <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> p))</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>aprox <span class="ot">&lt;-</span> <span class="cf">function</span>(k1, k2) {           <span class="co"># P(k1 &lt;= X &lt;= k2), în trei feluri</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="at">exact =</span> ___,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">fara_corectie =</span> <span class="fu">pnorm</span>((k2 <span class="sc">-</span> m) <span class="sc">/</span> s) <span class="sc">-</span> <span class="fu">pnorm</span>((k1 <span class="sc">-</span> m) <span class="sc">/</span> s),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">cu_corectie =</span> ___)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(<span class="st">"X &lt;= 140"</span> <span class="ot">=</span> <span class="fu">aprox</span>(<span class="dv">0</span>, <span class="dv">140</span>), <span class="st">"110 &lt;= X &lt;= 140"</span> <span class="ot">=</span> <span class="fu">aprox</span>(<span class="dv">110</span>, <span class="dv">140</span>),</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>            <span class="st">"X = 125"</span> <span class="ot">=</span> <span class="fu">aprox</span>(<span class="dv">125</span>, <span class="dv">125</span>), <span class="st">"X &gt;= 151"</span> <span class="ot">=</span> <span class="fu">aprox</span>(<span class="dv">151</span>, n)), <span class="dv">4</span>)</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>risc <span class="ot">&lt;-</span> <span class="cf">function</span>(n) ___                         <span class="co"># P(X_n &gt; 150), exact</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>nn <span class="ot">&lt;-</span> <span class="dv">600</span><span class="sc">:</span><span class="dv">660</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">n_maxim_exact =</span> <span class="fu">max</span>(nn[<span class="fu">risc</span>(nn) <span class="sc">&lt;=</span> <span class="fl">0.01</span>]), <span class="at">risc_n_TLC =</span> <span class="fu">risc</span>(___))</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.99</span>)                                <span class="co"># (d): rădăcina pozitivă</span></span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> ___                                        <span class="co"># a ecuației în x = sqrt(n)</span></span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">radacina =</span> x, <span class="at">n_maxim_TLC =</span> x<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">exact =</span> ___, <span class="at">TLC =</span> m <span class="sc">+</span> z <span class="sc">*</span> s,                 <span class="co"># capacitatea pentru n = 625</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">Cantelli =</span> ___)</span></code></pre></div><button title="Copiază codul" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-s07-suplimentare" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Exerciții suplimentare</h1>
+<p>Exercițiile următoare, cu răspunsuri finale, sunt destinate studiului individual: o margine mult mai bună decât cea a lui Cebîșev (Chernoff), aproximarea normală a repartiției Poisson, o teoremă limită în care limita <em>nu</em> este normală și o problemă inversă pentru o sumă care nu este binomială.</p>
+<div id="box-exr-s07-chernoff" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 12</span> <span class="curs-box-name">(Echilibrarea încărcării: marginea lui Chernoff pentru binomială)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Un echilibror de încărcare repartizează <span class="math inline">\(n=1000\)</span> de cereri către <span class="math inline">\(10\)</span> servere: fiecare cerere este trimisă, independent de celelalte, unui server ales uniform la întâmplare. Fie <span class="math inline">\(X\)</span> numărul de cereri primite de serverul <span class="math inline">\(1\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Care este repartiția lui <span class="math inline">\(X\)</span>? Calculați media și varianța.</p></li>
+<li><p>Arătați, cu inegalitatea lui Chernoff, că pentru <span class="math inline">\(X\sim\Bin(n,p)\)</span> și <span class="math inline">\(np&lt;a&lt;n\)</span>, <span class="math display">\[
+\PP(X\ge a)\le\Big(\frac{np}{a}\Big)^{a}\Big(\frac{n(1-p)}{n-a}\Big)^{n-a}.
+\]</span></p></li>
+<li><p>Mărginiți <span class="math inline">\(\PP(X\ge150)\)</span> cu inegalitățile lui Markov, Cebîșev, Cantelli și Chernoff.</p></li>
+<li><p>Mărginiți probabilitatea ca <strong>cel puțin unul</strong> dintre cele <span class="math inline">\(10\)</span> servere să primească <span class="math inline">\(150\)</span> de cereri sau mai multe.</p></li>
+<li><p>În R: comparați marginile cu valoarea exactă pentru pragurile <span class="math inline">\(a\in\{110,120,130,150,200\}\)</span>, verificați numeric minimul de la (b) și estimați prin simulare repartiția încărcării maxime.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(X\sim\Bin(1000,0.1)\)</span>, cu <span class="math inline">\(\E[X]=100\)</span>, <span class="math inline">\(\Var(X)=90\)</span> și <span class="math inline">\(\sigma\approx9.49\)</span>.</p></li>
+<li><p>(demonstrație) <span class="math inline">\(\E[e^{tX}]=(1-p+pe^t)^n\)</span>, iar marginea <span class="math inline">\(e^{-ta}\,\E[e^{tX}]\)</span> este minimă pentru <span class="math inline">\(e^t=\frac{a(1-p)}{p(n-a)}\)</span>, care este mai mare decât <span class="math inline">\(1\)</span> exact când <span class="math inline">\(a&gt;np\)</span>.</p></li>
+<li><p>Markov: <span class="math inline">\(\frac23\approx0.667\)</span>; Cebîșev: <span class="math inline">\(0.036\)</span>; Cantelli: <span class="math inline">\(\approx0.0347\)</span>; Chernoff: <span class="math inline">\(e^{-12.24}\approx4.9\cdot10^{-6}\)</span>.</p></li>
+<li><p>Cu inegalitatea lui Boole (care nu cere independență): cel mult <span class="math inline">\(10\cdot4.9\cdot10^{-6}=4.9\cdot10^{-5}\)</span>.</p></li>
+<li><p>Pentru <span class="math inline">\(a=110,120,130,150,200\)</span>: exact <span class="math inline">\(0.158\)</span>, <span class="math inline">\(0.022\)</span>, <span class="math inline">\(0.00134\)</span>, <span class="math inline">\(4.5\cdot10^{-7}\)</span>, <span class="math inline">\(2.9\cdot10^{-21}\)</span>; Cantelli <span class="math inline">\(0.474\)</span>, <span class="math inline">\(0.184\)</span>, <span class="math inline">\(0.091\)</span>, <span class="math inline">\(0.0347\)</span>, <span class="math inline">\(0.0089\)</span>; Chernoff <span class="math inline">\(0.583\)</span>, <span class="math inline">\(0.122\)</span>, <span class="math inline">\(0.0099\)</span>, <span class="math inline">\(4.9\cdot10^{-6}\)</span>, <span class="math inline">\(5.2\cdot10^{-20}\)</span>. Minimul numeric: <span class="math inline">\(t\approx0.463\)</span>, cu exponentul <span class="math inline">\(\approx-12.24\)</span>. Încărcarea maximă este în medie <span class="math inline">\(\approx116\)</span>, iar frecvența evenimentului „încărcarea maximă este cel puțin <span class="math inline">\(130\)</span>” este <span class="math inline">\(\approx0.014\)</span> (marginea lui Boole cu probabilitatea exactă: <span class="math inline">\(\approx0.013\)</span>; cu marginea lui Chernoff: <span class="math inline">\(\approx0.099\)</span>).</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="box-exr-s07-poisson-normal" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 13</span> <span class="curs-box-name">(Aproximarea normală a repartiției Poisson)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> În Exercițiul <a href="04-medie-varianta.html#box-exr-s04-server" class="curs-ref">5 din Seminarul 4</a>, numărul de cereri sosite la un server într-o secundă are repartiția <span class="math inline">\(\Pois(3)\)</span>, iar numărul <span class="math inline">\(Y\)</span> de cereri sosite într-un minut are repartiția <span class="math inline">\(\Pois(180)\)</span>. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Explicați de ce <span class="math inline">\(Y\)</span> are aproximativ repartiția <span class="math inline">\(\Norm(180,180)\)</span>.</p></li>
+<li><p>Aproximați <span class="math inline">\(\PP(Y&gt;200)\)</span> și <span class="math inline">\(\PP(160\le Y\le200)\)</span>, cu corecția de continuitate.</p></li>
+<li><p>Ce capacitate pe minut este depășită cu probabilitatea de cel mult <span class="math inline">\(1\%\)</span>?</p></li>
+<li><p>În R: comparați cu valorile exacte (<code>ppois</code>, <code>qpois</code>) și studiați cum depinde calitatea aproximării de <span class="math inline">\(\lambda\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(Y\)</span> este suma a <span class="math inline">\(60\)</span> de variabile <span class="math inline">\(\Pois(3)\)</span> independente, cu media <span class="math inline">\(3\)</span> și varianța <span class="math inline">\(3\)</span>; din TLC, <span class="math inline">\(Y\approx\Norm(180,180)\)</span>, cu abaterea standard <span class="math inline">\(\sqrt{180}\approx13.42\)</span>.</p></li>
+<li><p><span class="math inline">\(\PP(Y&gt;200)\approx1-\Phi(1.528)\approx0.0633\)</span>; <span class="math inline">\(\PP(160\le Y\le200)\approx2\Phi(1.528)-1\approx0.8735\)</span>.</p></li>
+<li><p><span class="math inline">\(c=211\)</span> cereri pe minut.</p></li>
+<li><p>Valorile exacte: <span class="math inline">\(0.0652\)</span>, <span class="math inline">\(0.8737\)</span> și capacitatea <span class="math inline">\(212\)</span>. Eroarea maximă a aproximării (cu corecție de continuitate) este <span class="math inline">\(\approx0.029\)</span>, <span class="math inline">\(0.015\)</span>, <span class="math inline">\(0.005\)</span> și <span class="math inline">\(0.002\)</span> pentru <span class="math inline">\(\lambda=5,20,180,1000\)</span>: scade aproximativ ca <span class="math inline">\(\frac1{\sqrt\lambda}\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="box-exr-s07-maxim" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 14</span> <span class="curs-box-name">(O limită care nu este normală: maximul unor variabile uniforme)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Un generator produce numere <span class="math inline">\(U_1,\dots,U_n\)</span> independente, repartizate uniform pe <span class="math inline">\([0,\theta]\)</span>, unde <span class="math inline">\(\theta\)</span> este necunoscut. Pentru a-l estima pe <span class="math inline">\(\theta\)</span> avem două idei: <span class="math inline">\(M_n=\max(U_1,\dots,U_n)\)</span> și <span class="math inline">\(D_n=2\,\Xbar\)</span> (dublul mediei). </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Din Exercițiul <a href="..\curs\07-teoreme-limita.html#box-exr-k07-max" class="curs-ref">5 din Cursul 7</a>, <span class="math inline">\(n(\theta-M_n)\)</span> converge în repartiție la o variabilă exponențială cu media <span class="math inline">\(\theta\)</span>. Pentru <span class="math inline">\(\theta=1\)</span>, calculați <span class="math inline">\(\PP\big(n(1-M_n)&gt;1\big)\)</span> pentru <span class="math inline">\(n=5\)</span>, <span class="math inline">\(50\)</span> și <span class="math inline">\(500\)</span> și comparați cu limita.</p></li>
+<li><p>Care este repartiția aproximativă a lui <span class="math inline">\(D_n\)</span>, conform Teoremei Limită Centrale?</p></li>
+<li><p>Care dintre cei doi estimatori este mai precis pentru <span class="math inline">\(n=100\)</span> și <span class="math inline">\(\theta=1\)</span>?</p></li>
+<li><p>Verificați (a)–(c) prin simulare.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(\PP\big(n(1-M_n)&gt;1\big)=\big(1-\frac1n\big)^n\)</span>: <span class="math inline">\(0.3277\)</span>, <span class="math inline">\(0.3642\)</span> și <span class="math inline">\(0.3675\)</span> pentru <span class="math inline">\(n=5,50,500\)</span>; limita este <span class="math inline">\(e^{-1}\approx0.3679\)</span>.</p></li>
+<li><p><span class="math inline">\(D_n\approx\Norm\big(\theta,\frac{\theta^2}{3n}\big)\)</span>.</p></li>
+<li><p><span class="math inline">\(M_n\)</span>: abaterea standard a lui <span class="math inline">\(D_{100}\)</span> este <span class="math inline">\(\frac{1}{\sqrt{300}}\approx0.058\)</span>, iar eroarea lui <span class="math inline">\(M_{100}\)</span> este în medie <span class="math inline">\(\approx\frac1n=0.01\)</span> (eroarea lui <span class="math inline">\(M_n\)</span> scade ca <span class="math inline">\(\frac1n\)</span>, cea a lui <span class="math inline">\(D_n\)</span> ca <span class="math inline">\(\frac1{\sqrt n}\)</span>).</p></li>
+<li><p>Frecvențele simulate sunt apropiate de valorile de la (a); erorile medii <span class="math inline">\(|M_n-1|\)</span> sunt <span class="math inline">\(\approx0.16\)</span>, <span class="math inline">\(0.020\)</span>, <span class="math inline">\(0.002\)</span>, iar <span class="math inline">\(|D_n-1|\)</span>, <span class="math inline">\(\approx0.21\)</span>, <span class="math inline">\(0.065\)</span>, <span class="math inline">\(0.020\)</span> pentru <span class="math inline">\(n=5,50,500\)</span>; histograma lui <span class="math inline">\(n(1-M_n)\)</span> urmează densitatea <span class="math inline">\(\Exp(1)\)</span>, iar cea a lui <span class="math inline">\(\sqrt n\,(D_n-1)\)</span> densitatea <span class="math inline">\(\Norm(0,\frac13)\)</span>.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="box-exr-s07-banda" class="curs-box exercitiu">
+<div class="curs-box-title">
+<span class="curs-box-label">Exercițiul 15</span> <span class="curs-box-name">(Lățimea de bandă: o problemă inversă cu sarcini aleatoare)</span>
+</div>
+<div class="curs-box-body">
+<p><span class="curs-tag curs-tag-niva">Pentru acasă</span> Continuăm Exercițiul <a href="#box-exr-s07-utilizatori" class="curs-ref">11</a>. La ora de vârf fiecare abonat este activ cu probabilitatea <span class="math inline">\(0.2\)</span>; un abonat activ consumă un debit aleator, repartizat <span class="math inline">\(\Unif(1,5)\)</span> (în Mbps), iar un abonat inactiv nu consumă nimic. Abonații sunt independenți. Fie <span class="math inline">\(D_i\)</span> debitul consumat de abonatul <span class="math inline">\(i\)</span> și <span class="math inline">\(S_n=D_1+\dots+D_n\)</span> debitul total. Legătura cartierului are capacitatea de <span class="math inline">\(350\)</span> Mbps. </p>
+<div class="ol-2p">
+<ol type="a">
+<li><p>Calculați <span class="math inline">\(\E[D_i]\)</span> și <span class="math inline">\(\Var(D_i)\)</span>.</p></li>
+<li><p>Pentru <span class="math inline">\(n=500\)</span> de abonați, aproximați probabilitatea ca debitul total să depășească capacitatea.</p></li>
+<li><p>Câți abonați pot fi acceptați astfel încât <span class="math inline">\(\PP(S_n&gt;350)\le0.01\)</span>?</p></li>
+<li><p>Verificați prin simulare.</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="curs-box rezumat">
+<div class="curs-box-title">
+Răspunsuri
+</div>
+<div class="curs-box-body">
+<div class="ol-2p">
+<ol type="a">
+<li><p><span class="math inline">\(\E[D_i]=0.6\)</span>, <span class="math inline">\(\E[D_i^2]=\frac{31}{15}\approx2.0667\)</span>, <span class="math inline">\(\Var(D_i)\approx1.7067\)</span> (<span class="math inline">\(\sigma_D\approx1.306\)</span>).</p></li>
+<li><p><span class="math inline">\(S_{500}\)</span> are media <span class="math inline">\(300\)</span> și abaterea standard <span class="math inline">\(\approx29.21\)</span>: <span class="math inline">\(\PP(S_{500}&gt;350)\approx1-\Phi(1.712)\approx0.0435\)</span>.</p></li>
+<li><p>Aproximativ <span class="math inline">\(473\)</span> de abonați.</p></li>
+<li><p>Riscul simulat este <span class="math inline">\(\approx0.05\)</span> pentru <span class="math inline">\(n=500\)</span> și <span class="math inline">\(\approx0.013\)</span> pentru <span class="math inline">\(n=473\)</span>, puțin peste aproximarea normală (<span class="math inline">\(0.0435\)</span>, respectiv <span class="math inline">\(0.0099\)</span>).</p></li>
+</ol>
+</div>
+</div>
+</div>
+</section>
+<section id="sec-s07-tema" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Temă</h1>
+<ol type="1">
+<li><p>Numărul de cereri primite într-un minut de un server este <span class="math inline">\(X\sim\Pois(4)\)</span> (Exercițiul <a href="03-va-discrete.html#box-exr-s03-server" class="curs-ref">9 din Seminarul 3</a>). Mărginiți <span class="math inline">\(\PP(X\ge12)\)</span> cu inegalitățile lui Markov, Cebîșev și Cantelli și comparați, în R, cu valoarea exactă.</p>
+<p><em>Răspuns:</em> <span class="math inline">\(\frac4{12}\approx0.333\)</span>; <span class="math inline">\(\frac{4}{8^2}=0.0625\)</span>; <span class="math inline">\(\frac{4}{4+64}\approx0.0588\)</span>; exact <code>1 - ppois(11, 4)</code> <span class="math inline">\(\approx0.0009\)</span>.</p></li>
+<li><p>Durata de funcționare a unei baterii are media de <span class="math inline">\(20\)</span> de ore și abaterea standard de <span class="math inline">\(2\)</span> ore; repartiția nu este cunoscută. (a) Ce se poate spune despre probabilitatea ca o baterie să funcționeze între <span class="math inline">\(16\)</span> și <span class="math inline">\(24\)</span> de ore? (b) Câte baterii trebuie testate pentru ca media duratelor lor să se afle la mai puțin de <span class="math inline">\(0.5\)</span> ore de <span class="math inline">\(20\)</span>, cu probabilitatea de cel puțin <span class="math inline">\(0.9\)</span>? Răspundeți cu inegalitatea lui Cebîșev și cu Teorema Limită Centrală.</p>
+<p><em>Răspuns:</em> (a) cel puțin <span class="math inline">\(1-\frac14=0.75\)</span>; (b) Cebîșev: <span class="math inline">\(\frac{4}{n\cdot0.25}\le0.1\)</span>, deci <span class="math inline">\(n\ge160\)</span>; TLC: <span class="math inline">\(n\ge\big(\frac{1.645\cdot2}{0.5}\big)^2\approx43.3\)</span>, deci <span class="math inline">\(n\ge44\)</span>.</p></li>
+<li><p>Fie <span class="math inline">\(U_1,U_2,\dots\)</span> independente, repartizate <span class="math inline">\(\Unif(0,1)\)</span>. Determinați limitele, când <span class="math inline">\(n\to\infty\)</span>, ale variabilelor: (a) <span class="math inline">\(\frac1n(U_1^2+\dots+U_n^2)\)</span>; (b) proporția valorilor <span class="math inline">\(U_i\)</span>, <span class="math inline">\(i\le n\)</span>, mai mari decât <span class="math inline">\(0.8\)</span>; (c) <span class="math inline">\(\dfrac{U_1+\dots+U_n}{U_1^2+\dots+U_n^2}\)</span>. Verificați în R cu <span class="math inline">\(n=10^5\)</span>.</p>
+<p><em>Răspuns:</em> (a) <span class="math inline">\(\E[U^2]=\frac13\)</span>; (b) <span class="math inline">\(\PP(U&gt;0.8)=0.2\)</span>; (c) <span class="math inline">\(\frac{1/2}{1/3}=\frac32\)</span> (raportul a două medii care converg, Propoziția <a href="..\curs\07-teoreme-limita.html#box-prop-k07-cont" class="curs-ref">15 din Cursul 7</a>). În R: <code>u &lt;- runif(1e5); c(mean(u^2), mean(u &gt; 0.8), sum(u) / sum(u^2))</code>.</p></li>
+<li><p>Aproximați în R, prin metoda mediei, integrala <span class="math inline">\(\int_0^1\sin(\pi x)\dd x=\frac2\pi\)</span>, folosind <span class="math inline">\(n=10^4\)</span> puncte, și calculați marja de eroare a estimării la încrederea <span class="math inline">\(95\%\)</span>.</p>
+<p><em>Indicație:</em> ca în Exercițiul <a href="#box-exr-s07-monte-carlo" class="curs-ref">7</a>: <code>mean(sin(pi * runif(1e4)))</code>. <em>Răspuns:</em> <span class="math inline">\(\frac2\pi\approx0.6366\)</span>; <span class="math inline">\(\Var(\sin(\pi U))=\frac12-\frac4{\pi^2}\approx0.0947\)</span>, deci marja este <span class="math inline">\(1.96\sqrt{0.0947/10^4}\approx0.006\)</span>.</p></li>
+<li><p>Un zar echilibrat este aruncat de <span class="math inline">\(100\)</span> de ori. Aproximați probabilitatea ca suma punctelor să fie cel puțin <span class="math inline">\(370\)</span> și verificați prin simulare, cu funcția <code>suma_std</code> sau direct cu <code>rowSums</code>.</p>
+<p><em>Răspuns:</em> suma are media <span class="math inline">\(350\)</span> și abaterea standard <span class="math inline">\(\sqrt{100\cdot35/12}\approx17.08\)</span>; cu corecția de continuitate, <span class="math inline">\(1-\Phi\big(\frac{369.5-350}{17.08}\big)=1-\Phi(1.142)\approx0.127\)</span>.</p></li>
+<li><p>La un test grilă cu <span class="math inline">\(100\)</span> de întrebări, fiecare cu patru variante de răspuns, un student răspunde la întâmplare (ca în Exercițiul <a href="03-va-discrete.html#box-exr-s03-examen" class="curs-ref">4 din Seminarul 3</a>). Aproximați probabilitatea să obțină cel puțin <span class="math inline">\(35\)</span> de răspunsuri corecte și comparați cu valoarea exactă.</p>
+<p><em>Răspuns:</em> <span class="math inline">\(X\sim\Bin(100,0.25)\)</span>, cu media <span class="math inline">\(25\)</span> și abaterea standard <span class="math inline">\(\approx4.33\)</span>; <span class="math inline">\(1-\Phi\big(\frac{34.5-25}{4.33}\big)=1-\Phi(2.19)\approx0.014\)</span>; exact <code>1 - pbinom(34, 100, 0.25)</code> <span class="math inline">\(\approx0.016\)</span>.</p></li>
+<li><p>Un lift suportă <span class="math inline">\(1000\)</span> kg. Greutățile persoanelor care urcă sunt independente, cu media <span class="math inline">\(75\)</span> kg și abaterea standard <span class="math inline">\(12\)</span> kg. Câte persoane pot urca astfel încât probabilitatea de a depăși sarcina maximă să fie cel mult <span class="math inline">\(1\%\)</span>?</p>
+<p><em>Indicație:</em> ca în Exercițiul <a href="#box-exr-s07-banda" class="curs-ref">15</a>: <span class="math inline">\(75\,n+2.326\cdot12\sqrt n\le1000\)</span>. <em>Răspuns:</em> <span class="math inline">\(n=12\)</span> (probabilitatea de depășire este <span class="math inline">\(\approx0.008\)</span>; pentru <span class="math inline">\(n=13\)</span> ea este <span class="math inline">\(\approx0.28\)</span>).</p></li>
+<li><p>O monedă, posibil dezechilibrată, este aruncată de <span class="math inline">\(n=1000\)</span> de ori, iar <span class="math inline">\(f\)</span> este frecvența relativă a stemei. Determinați <span class="math inline">\(\varepsilon\)</span> astfel încât <span class="math inline">\(\PP(|f-p|\ge\varepsilon)\le0.05\)</span>, cu inegalitatea lui Cebîșev, cu inegalitatea lui Hoeffding și cu Teorema Limită Centrală. Verificați în R, pentru <span class="math inline">\(p=0.3\)</span>, care este probabilitatea reală ca <span class="math inline">\(|f-p|&lt;\varepsilon\)</span> în fiecare caz.</p>
+<p><em>Răspuns:</em> <span class="math inline">\(\frac{1}{2\sqrt{0.05\cdot1000}}\approx0.0707\)</span>; <span class="math inline">\(\sqrt{\frac{\ln40}{2000}}\approx0.0429\)</span>; <span class="math inline">\(\frac{1.96}{2\sqrt{1000}}\approx0.0310\)</span>. Cu funcția <code>incredere</code> din Exercițiul <a href="#box-exr-s07-n-necesar" class="curs-ref">3</a>, probabilitățile reale pentru <span class="math inline">\(p=0.3\)</span> sunt <span class="math inline">\(\approx1.000\)</span>, <span class="math inline">\(0.997\)</span> și <span class="math inline">\(0.965\)</span>.</p></li>
+</ol>
+</section>
+<section id="bibliografie" class="level1 unnumbered">
+<h1 class="unnumbered">Bibliografie</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-bertsekas2008" class="csl-entry" role="listitem">
+Bertsekas, Dimitri P., and John N. Tsitsiklis. 2008. <em>Introduction to Probability</em>. 2nd ed. Athena Scientific.
+</div>
+<div id="ref-blitzstein2019" class="csl-entry" role="listitem">
+Blitzstein, Joseph K., and Jessica Hwang. 2019. <em>Introduction to Probability</em>. 2nd ed. CRC Press.
+</div>
+<div id="ref-chan2021" class="csl-entry" role="listitem">
+Chan, Stanley H. 2021. <em>Introduction to Probability for Data Science</em>. Michigan Publishing.
+</div>
+<div id="ref-mitzenmacher2017" class="csl-entry" role="listitem">
+Mitzenmacher, Michael, and Eli Upfal. 2017. <em>Probability and Computing: Randomization and Probabilistic Techniques in Algorithms and Data Analysis</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-dobrow2021" class="csl-entry" role="listitem">
+Wagaman, Amy S., and Robert P. Dobrow. 2021. <em>Probability with Applications and <span>R</span></em>. 2nd ed. Wiley.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Buton „Înapoi sus”: apare după ce pagina a fost derulată -->
+
+<button id="curs-to-top" type="button" aria-label="Înapoi la începutul paginii" title="Înapoi sus">
+
+  <i class="bi bi-arrow-up"></i>
+
+</button>
+
+<script>
+
+(function () {
+
+  var btn = document.getElementById('curs-to-top');
+
+  if (!btn) return;
+
+  var toggle = function () {
+
+    btn.classList.toggle('visible', window.scrollY > 400);
+
+  };
+
+  window.addEventListener('scroll', toggle, { passive: true });
+
+  toggle();
+
+  btn.addEventListener('click', function () {
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    btn.blur();
+
+  });
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiat!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiat!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-ps-fmi\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../laborator_nosols/06-vectori-aleatori.html" class="pagination-link" aria-label="6. Vectori aleatori: repartiții comune, covarianță și medie condiționată">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">6. Vectori aleatori: repartiții comune, covarianță și medie condiționată</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2026, <a href="https://alexamarioarei.github.io/">Alexandru Amărioarei</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Această pagină a fost creată în <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
