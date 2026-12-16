@@ -299,6 +299,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
  <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-esantionare.html">
+ <span class="dropdown-text">Cursul 8 — Introducere în statistica inferențială</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -341,6 +345,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
  <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-simulare-monte-carlo.html">
+ <span class="dropdown-text">Seminarul 8 — Simularea variabilelor aleatoare și metoda Monte Carlo (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -450,6 +458,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/07-teoreme-limita.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">7. Inegalități probabiliste și teoreme limită</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/08-esantionare.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Introducere în statistica inferențială</span></a>
   </div>
 </li>
       </ul>
@@ -570,7 +584,7 @@ Notă istorică
 \]</span> unde <span class="math inline">\(\binom{20}{5}\)</span> numără pozițiile (dintre cele <span class="math inline">\(20\)</span>) pe care apar bilele roșii, <span class="math inline">\((0.23)^5\)</span> este probabilitatea ca acele <span class="math inline">\(5\)</span> extrageri să dea bile roșii, iar <span class="math inline">\((0.77)^{15}\)</span> probabilitatea ca celelalte <span class="math inline">\(15\)</span> să dea bile verzi.</p>
 <p><strong>Problemă de statistică.</strong> Nu cunoaștem <span class="math inline">\(p\)</span>. Am efectuat <span class="math inline">\(20\)</span> de extrageri cu revenire și am observat <span class="math inline">\(5\)</span> bile roșii. Ce putem spune despre <span class="math inline">\(p\)</span>? Un răspuns natural este să <em>estimăm</em> proporția necunoscută prin proporția observată, <span class="math display">\[
 \hat p=\frac{5}{20}=0.25 .
-\]</span> Întrebările firești care urmează (cât de precisă este această estimare? putem afirma, pe baza datelor, că <span class="math inline">\(p&lt;0.3\)</span>?) își vor primi răspunsul în partea a doua a semestrului, dedicată statisticii (începând cu Cursul 8).</p>
+\]</span> Întrebările firești care urmează (cât de precisă este această estimare? putem afirma, pe baza datelor, că <span class="math inline">\(p&lt;0.3\)</span>?) își vor primi răspunsul în partea a doua a semestrului, dedicată statisticii (începând cu <a href="08-esantionare.html" class="curs-ref">Cursul 8</a>).</p>
 <div class="cell" data-layout-align="center">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)                 <span class="co"># un eșantion simulat de 20 de extrageri</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="st">"roșie"</span>, <span class="st">"verde"</span>), <span class="dv">20</span>, <span class="at">replace =</span> <span class="cn">TRUE</span>, <span class="at">prob =</span> <span class="fu">c</span>(<span class="fl">0.23</span>, <span class="fl">0.77</span>))</span>

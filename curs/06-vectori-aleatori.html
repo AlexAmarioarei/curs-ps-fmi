@@ -302,6 +302,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
  <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-esantionare.html">
+ <span class="dropdown-text">Cursul 8 — Introducere în statistica inferențială</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -344,6 +348,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
  <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-simulare-monte-carlo.html">
+ <span class="dropdown-text">Seminarul 8 — Simularea variabilelor aleatoare și metoda Monte Carlo (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -453,6 +461,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/07-teoreme-limita.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">7. Inegalități probabiliste și teoreme limită</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/08-esantionare.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Introducere în statistica inferențială</span></a>
   </div>
 </li>
       </ul>
@@ -2136,7 +2150,7 @@ X+Y\sim\Norm(\mu_1+\mu_2,\ \sigma_1^2+\sigma_2^2).
 f_{X+Y}(z)=\int_{\R}\frac{1}{2\pi}e^{-\frac{x^2+(z-x)^2}{2}}\dd x=\frac{1}{2\pi}e^{-\frac{z^2}{4}}\int_{\R} e^{-(x-z/2)^2}\dd x=\frac{1}{2\pi}e^{-\frac{z^2}{4}}\sqrt\pi=\frac{1}{\sqrt{2\pi\cdot2}}e^{-\frac{z^2}{2\cdot2}},
 \]</span> care este densitatea repartiției <span class="math inline">\(\Norm(0,2)\)</span>.<span class="curs-qed">■</span></p>
 </div>
-<p>Media și varianța sumei rezultă, desigur, și direct din liniaritatea mediei și din Propoziția <a href="#box-prop-k06-prop-cov" class="curs-ref">34</a>; noutatea propoziției este că suma rămâne <strong>normală</strong>. Acest fapt va fi esențial în statistică (Cursul 8), de exemplu pentru repartiția mediei de selecție <span class="math inline">\(\Xbar\)</span> a unui eșantion normal.</p>
+<p>Media și varianța sumei rezultă, desigur, și direct din liniaritatea mediei și din Propoziția <a href="#box-prop-k06-prop-cov" class="curs-ref">34</a>; noutatea propoziției este că suma rămâne <strong>normală</strong>. Acest fapt va fi esențial în statistică (<a href="08-esantionare.html" class="curs-ref">Cursul 8</a>), de exemplu pentru repartiția mediei de selecție <span class="math inline">\(\Xbar\)</span> a unui eșantion normal.</p>
 <div class="curs-box rezumat">
 <div class="curs-box-title">
 De reținut
@@ -2154,7 +2168,7 @@ De reținut
 <p><strong>Sume independente:</strong> <span class="math inline">\(f_{X+Y}(z)=\int f_X(x)f_Y(z-x)\dd x\)</span>; <span class="math inline">\(\Pois(\lambda)+\Pois(\mu)=\Pois(\lambda+\mu)\)</span>; <span class="math inline">\(\sum_{i=1}^n\Exp(\lambda)=\GammaD(n,\lambda)\)</span>; <span class="math inline">\(\Norm(\mu_1,\sigma_1^2)+\Norm(\mu_2,\sigma_2^2)=\Norm(\mu_1+\mu_2,\sigma_1^2+\sigma_2^2)\)</span>; subțiere Poisson: <span class="math inline">\(X\mid N\sim\Bin(N,p)\)</span>, <span class="math inline">\(N\sim\Pois(\lambda)\)</span> <span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(X\sim\Pois(\lambda p)\indep N-X\sim\Pois(\lambda(1-p))\)</span>.</p>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Media și varianța sumelor de variabile independente, împreună cu inegalitatea Cauchy–Schwarz (întâlnită astăzi sub forma <span class="math inline">\(|\rho|\le1\)</span>), sunt punctul de plecare pentru inegalitățile și teoremele limită din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>: Legea Numerelor Mari și Teorema Limită Centrală. În Cursul 8 un eșantion va fi modelat ca un vector de variabile aleatoare independente și identic repartizate, iar faptul că suma de variabile normale independente este normală va da repartiția mediei de selecție. Formula lui Bayes pentru densități este motorul statisticii bayesiene (Cursul 11), iar media condiționată, ca cel mai bun predictor, împreună cu covarianța și corelația, stă la baza regresiei liniare din Cursul 14.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Media și varianța sumelor de variabile independente, împreună cu inegalitatea Cauchy–Schwarz (întâlnită astăzi sub forma <span class="math inline">\(|\rho|\le1\)</span>), sunt punctul de plecare pentru inegalitățile și teoremele limită din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a>: Legea Numerelor Mari și Teorema Limită Centrală. În <a href="08-esantionare.html" class="curs-ref">Cursul 8</a> un eșantion va fi modelat ca un vector de variabile aleatoare independente și identic repartizate, iar faptul că suma de variabile normale independente este normală va da repartiția mediei de selecție. Formula lui Bayes pentru densități este motorul statisticii bayesiene (Cursul 11), iar media condiționată, ca cel mai bun predictor, împreună cu covarianța și corelația, stă la baza regresiei liniare din Cursul 14.</p>
 </section>
 <section id="sec-k06-exercitii" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Exerciții rezolvate</h1>

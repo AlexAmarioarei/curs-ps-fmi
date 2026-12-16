@@ -302,6 +302,10 @@ window.Quarto = {
     <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
  <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-esantionare.html">
+ <span class="dropdown-text">Cursul 8 — Introducere în statistica inferențială</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -344,6 +348,10 @@ window.Quarto = {
         <li>
     <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
  <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-simulare-monte-carlo.html">
+ <span class="dropdown-text">Seminarul 8 — Simularea variabilelor aleatoare și metoda Monte Carlo (fișă de lucru)</span></a>
   </li>  
     </ul>
   </li>
@@ -453,6 +461,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="../curs/07-teoreme-limita.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">7. Inegalități probabiliste și teoreme limită</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../curs/08-esantionare.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">8. Introducere în statistica inferențială</span></a>
   </div>
 </li>
       </ul>
@@ -1531,7 +1545,7 @@ f(x)=\frac{\lambda^\alpha}{\Gamma(\alpha)}\,x^{\alpha-1}e^{-\lambda x},\qquad x&
 <ul>
 <li>pentru <span class="math inline">\(\alpha=1\)</span> obținem <span class="math inline">\(\GammaD(1,\lambda)=\Exp(\lambda)\)</span>;</li>
 <li>pentru <span class="math inline">\(\alpha=n\in\N\)</span>, repartiția <span class="math inline">\(\GammaD(n,\lambda)\)</span> (numită și repartiția Erlang) este repartiția sumei a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span>, adică a timpului de așteptare până la al <span class="math inline">\(n\)</span>-lea eveniment într-un proces Poisson de rată <span class="math inline">\(\lambda\)</span> (vom demonstra acest fapt în <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a>);</li>
-<li>pentru <span class="math inline">\(\alpha=n/2\)</span> și <span class="math inline">\(\lambda=1/2\)</span> obținem <strong>repartiția hi-pătrat</strong> cu <span class="math inline">\(n\)</span> grade de libertate, <span class="math inline">\(\chisq{n}=\GammaD(n/2,1/2)\)</span>, fundamentală în statistică (Cursul 8).</li>
+<li>pentru <span class="math inline">\(\alpha=n/2\)</span> și <span class="math inline">\(\lambda=1/2\)</span> obținem <strong>repartiția hi-pătrat</strong> cu <span class="math inline">\(n\)</span> grade de libertate, <span class="math inline">\(\chisq{n}=\GammaD(n/2,1/2)\)</span>, fundamentală în statistică (<a href="08-esantionare.html" class="curs-ref">Cursul 8</a>).</li>
 </ul>
 </section>
 <section id="repartiția-beta" class="level2" data-number="6.2">
@@ -1693,7 +1707,7 @@ f_Y(y)=\frac{1}{\sqrt{2\pi}\,\sigma}\,e^{-\frac{(\ln y-\mu)^2}{2\sigma^2}}\cdot\
 F_Y(y)=\PP(Z^2\le y)=\PP(-\sqrt y\le Z\le\sqrt y)=\Phi(\sqrt y)-\Phi(-\sqrt y)=2\Phi(\sqrt y)-1 .
 \]</span> Derivând, <span class="math display">\[
 f_Y(y)=2\varphi(\sqrt y)\cdot\frac{1}{2\sqrt y}=\frac{1}{\sqrt{2\pi}}\,y^{-1/2}e^{-y/2},\qquad y&gt;0 .
-\]</span> Comparând cu Definiția <a href="#box-def-k05-gamma" class="curs-ref">22</a> și folosind <span class="math inline">\(\Gamma(1/2)=\sqrt\pi\)</span>, recunoaștem densitatea <span class="math inline">\(\GammaD(1/2,1/2)\)</span>: <span class="math inline">\(\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac{1}{\sqrt{2\pi}}\)</span>. Așadar <span class="math inline">\(Z^2\sim\chisq{1}\)</span> (repartiția <strong>hi-pătrat cu un grad de libertate</strong>), cu <span class="math inline">\(\E[Y]=\E[Z^2]=1\)</span> și <span class="math inline">\(\Var(Y)=\E[Z^4]-1=3-1=2\)</span>. Această repartiție stă la baza testelor <span class="math inline">\(\chi^2\)</span> din partea a doua a cursului (Cursul 8).</p>
+\]</span> Comparând cu Definiția <a href="#box-def-k05-gamma" class="curs-ref">22</a> și folosind <span class="math inline">\(\Gamma(1/2)=\sqrt\pi\)</span>, recunoaștem densitatea <span class="math inline">\(\GammaD(1/2,1/2)\)</span>: <span class="math inline">\(\frac{(1/2)^{1/2}}{\Gamma(1/2)}=\frac{1}{\sqrt{2\pi}}\)</span>. Așadar <span class="math inline">\(Z^2\sim\chisq{1}\)</span> (repartiția <strong>hi-pătrat cu un grad de libertate</strong>), cu <span class="math inline">\(\E[Y]=\E[Z^2]=1\)</span> și <span class="math inline">\(\Var(Y)=\E[Z^4]-1=3-1=2\)</span>. Această repartiție stă la baza testelor <span class="math inline">\(\chi^2\)</span> din partea a doua a cursului (<a href="08-esantionare.html" class="curs-ref">Cursul 8</a>).</p>
 </div>
 </div>
 <p>Mai general, dacă ecuația <span class="math inline">\(g(x)=y\)</span> are un număr finit de soluții <span class="math inline">\(x_1(y),\dots,x_m(y)\)</span> și <span class="math inline">\(g'(x_i)\ne0\)</span>, atunci <span class="math display">\[
@@ -1945,7 +1959,7 @@ De reținut
 </ul>
 </div>
 </div>
-<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a> trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a> explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În Cursul 8, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
+<p><strong>Legătura cu cursurile următoare.</strong> Până acum am studiat câte o singură variabilă aleatoare. În <a href="06-vectori-aleatori.html" class="curs-ref">Cursul 6</a> trecem la <strong>vectori aleatori</strong>: repartiția comună a mai multor variabile, independența, covarianța și media condiționată; tot acolo determinăm repartiția sumei a două variabile independente și arătăm că suma a <span class="math inline">\(n\)</span> variabile independente <span class="math inline">\(\Exp(\lambda)\)</span> este <span class="math inline">\(\GammaD(n,\lambda)\)</span>. <strong>Teorema Limită Centrală</strong> din <a href="07-teoreme-limita.html" class="curs-ref">Cursul 7</a> explică riguros de ce repartiția normală apare atât de des: suma standardizată a unui număr mare de variabile independente este aproximativ <span class="math inline">\(\Norm(0,1)\)</span>. În <a href="08-esantionare.html" class="curs-ref">Cursul 8</a>, repartițiile <span class="math inline">\(\chi^2\)</span>, Student și Fisher, pe care se bazează statistica inferențială, se construiesc din repartițiile normală și Gamma studiate astăzi.</p>
 </section>
 <section id="sec-k05-exercitii" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Exerciții rezolvate</h1>
