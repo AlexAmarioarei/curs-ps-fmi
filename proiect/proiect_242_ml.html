@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Proiect de laborator – Probabilități și Statistică 2026-2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../images/ps_sticker.png" rel="icon" type="image/png">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-d8ff0a9de017220eb43130ccb7ca4d88.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-6a2deaacd7d2f20a9b75dfb62d024a56.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Niciun rezultat",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Trimite",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #dee6ef;
+      }
+</style>
+<!-- Fonturi: Fira Sans (titluri, casete), Fira Mono (cod); textul folosește Palatino / TeX Gyre Pagella -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+
+<link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500&amp;family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+<script>
+window.MathJax = { tex: { macros: {
+  PP: "\\mathbb{P}",
+  E: "\\mathbb{E}",
+  Var: "\\operatorname{Var}",
+  Cov: "\\operatorname{Cov}",
+  Corr: "\\operatorname{Corr}",
+  MSE: "\\operatorname{EPM}",
+  Bias: "\\operatorname{Dep}",
+  sgn: "\\operatorname{sgn}",
+  argmax: "\\operatorname*{arg\\,max}",
+  argmin: "\\operatorname*{arg\\,min}",
+  R: "\\mathbb{R}",
+  N: "\\mathbb{N}",
+  Z: "\\mathbb{Z}",
+  Q: "\\mathbb{Q}",
+  F: "\\mathcal{F}",
+  A: "\\mathcal{A}",
+  B: "\\mathcal{B}",
+  Ind: "\\mathbf{1}",
+  dd: "\\,\\mathrm{d}",
+  eqd: "\\overset{d}{=}",
+  iid: "\\text{i.i.d.}",
+  asto: "\\xrightarrow{\\text{a.s.}}",
+  pto: "\\xrightarrow{\\;\\PP\\;}",
+  dto: "\\xrightarrow{\\;d\\;}",
+  Lto: "\\xrightarrow{L^2}",
+  indep: "\\perp\\!\\!\\!\\perp",
+  Bern: "\\mathrm{Bernoulli}",
+  Bin: "\\mathrm{Bin}",
+  HGeom: "\\mathrm{HGeom}",
+  Geom: "\\mathrm{Geom}",
+  NBin: "\\mathrm{NBin}",
+  Pois: "\\mathrm{Pois}",
+  Unif: "\\mathcal{U}",
+  Exp: "\\mathrm{Exp}",
+  Norm: "\\mathcal{N}",
+  GammaD: "\\mathrm{Gamma}",
+  BetaD: "\\mathrm{Beta}",
+  Cauchy: "\\mathrm{Cauchy}",
+  Multin: "\\mathrm{Mult}",
+  chisq: ["\\chi^2_{#1}", 1],
+  Stud: ["t_{#1}", 1],
+  Fish: ["F_{#1,#2}", 2],
+  bx: "\\mathbf{x}",
+  bX: "\\mathbf{X}",
+  bbeta: "\\boldsymbol{\\beta}",
+  hth: "\\hat{\\theta}",
+  Xbar: "\\bar{X}_n",
+  xbar: "\\bar{x}_n"
+},
+  inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true, tags: 'none' },
+  chtml: { scale: 1.0 } };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../css/site_style.css">
+<meta property="og:title" content="Proiect de laborator – Probabilități și Statistică 2026-2027">
+<meta property="og:description" content="Grupa 242 · Probabilități și Statistică · 2026–2027">
+<meta property="og:site_name" content="Probabilități și Statistică 2026-2027">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../images/ps_sticker.png" alt="" class="navbar-logo light-content">
+    <img src="../images/ps_sticker.png" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Probabilități și Statistică 2026-2027</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> <i class="bi bi-info-circle" role="img">
+</i> 
+<span class="menu-text">Informații generale</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-note-de-curs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-journal-text" role="img">
+</i> 
+ <span class="menu-text">Note de curs</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-note-de-curs">    
+        <li>
+    <a class="dropdown-item" href="../curs/index.html"><i class="bi bi-grid-3x3-gap" role="img">
+</i> 
+ <span class="dropdown-text">Toate cursurile (note și slide-uri)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../curs/01-camp-probabilitate.html">
+ <span class="dropdown-text">Cursul 1 — Câmp de probabilitate</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/02-conditionare-independenta.html">
+ <span class="dropdown-text">Cursul 2 — Probabilitate condiționată și independență</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/03-va-discrete.html">
+ <span class="dropdown-text">Cursul 3 — Variabile aleatoare discrete</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/04-va-continue.html">
+ <span class="dropdown-text">Cursul 4 — Variabile aleatoare continue</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/05-repartitii-continue.html">
+ <span class="dropdown-text">Cursul 5 — Repartiții continue remarcabile și transformări</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/06-vectori-aleatori.html">
+ <span class="dropdown-text">Cursul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/07-teoreme-limita.html">
+ <span class="dropdown-text">Cursul 7 — Inegalități probabiliste și teoreme limită</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../curs/08-esantionare.html">
+ <span class="dropdown-text">Cursul 8 — Introducere în statistica inferențială</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-note-de-laborator" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-laptop" role="img">
+</i> 
+ <span class="menu-text">Note de laborator</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-note-de-laborator">    
+        <li>
+    <a class="dropdown-item" href="../laborator/index.html"><i class="bi bi-grid-3x3-gap" role="img">
+</i> 
+ <span class="dropdown-text">Toate seminarele și laboratoarele (fișe de lucru, rezolvări, slide-uri)</span></a>
+  </li>  
+        <li><hr class="dropdown-divider"></li>
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/01-evenimente-numarare-R.html">
+ <span class="dropdown-text">Seminarul 1 — Evenimente, probabilități și numărare. Primii pași în R (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/02-conditionare-independenta.html">
+ <span class="dropdown-text">Seminarul 2 — Probabilități condiționate, formula lui Bayes și independență (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/03-va-discrete.html">
+ <span class="dropdown-text">Seminarul 3 — Variabile aleatoare discrete și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/04-medie-varianta.html">
+ <span class="dropdown-text">Seminarul 4 — Media și varianța variabilelor aleatoare discrete. Metoda indicatorilor (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/05-va-continue.html">
+ <span class="dropdown-text">Seminarul 5 — Variabile aleatoare continue și repartiții uzuale (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/06-vectori-aleatori.html">
+ <span class="dropdown-text">Seminarul 6 — Vectori aleatori: repartiții comune, covarianță și medie condiționată (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/07-lnm-tlc.html">
+ <span class="dropdown-text">Seminarul 7 — Inegalități, Legea Numerelor Mari și Teorema Limită Centrală (fișă de lucru)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../laborator_nosols/08-simulare-monte-carlo.html">
+ <span class="dropdown-text">Seminarul 8 — Simularea variabilelor aleatoare și metoda Monte Carlo (fișă de lucru)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proiect-de-laborator" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-gear" role="img">
+</i> 
+ <span class="menu-text">Proiect de laborator</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
+        <li>
+    <a class="dropdown-item" href="../proiect/proiect_242_ml.html"><i class="bi bi-gear" role="img">
+</i> 
+ <span class="dropdown-text">Proiect grupa 242</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../Introducere_R/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Introducere în R</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../Introducere_Tidyverse/index.html"> <i class="bi bi-book" role="img">
+</i> 
+<span class="menu-text">Introducere în Tidyverse</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../contact/contact.html"> <i class="bi bi-pin-map" role="img">
+</i> 
+<span class="menu-text">Contact</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <div id="quarto-announcement" data-announcement-id="57e298fc4fd367705443765075a29e95" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../proiect/proiect_242_ml.html">proiectul de laborator</a> pentru grupa 242.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Proiect de laborator</h1>
+            <p class="subtitle lead">Grupa 242 · Probabilități și Statistică · 2026–2027</p>
+                      </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Pe această pagină</h2>
+   
+  <ul>
+  <li><a href="#precizări-importante" id="toc-precizări-importante" class="nav-link active" data-scroll-target="#precizări-importante">Precizări importante</a></li>
+  <li><a href="#subiecte" id="toc-subiecte" class="nav-link" data-scroll-target="#subiecte">Subiecte</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content">
+
+
+
+
+
+<section id="precizări-importante" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="precizări-importante">Precizări importante</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Organizare, predare și notare
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ol type="1">
+<li><p>Proiectele se realizează în echipe de 2 persoane. Fiecare echipă desemnează un lider, care va fi precizat în documentație.</p></li>
+<li><p>Liderul echipei va trimite pe canalul de <em>Teams</em> al grupei 242 (în tema creată pentru proiect), până la data (provizorie) de <span style="color:red;">2 februarie 2027, ora 22:00</span>, o singură arhivă care conține fișierele sursă ale proiectului (<code>.qmd</code>/<code>.Rmd</code> și/sau <code>.R</code>) împreună cu documentația (randată în PDF sau HTML).</p></li>
+<li><p>Documentația este <strong>obligatorie</strong>, iar lipsa ei atrage <em>necorectarea proiectului</em>. Documentația trebuie să conțină:</p>
+<ul>
+<li>numele membrilor echipei și liderul echipei;</li>
+<li>rezolvarea completă a părții teoretice a fiecărei probleme: modelul probabilist, rezultatele folosite (cu trimitere la curs sau la sursă), toate calculele și demonstrațiile;</li>
+<li>codul <code>R</code>, comentat, împreună cu rezultatele obținute și reprezentările grafice cerute;</li>
+<li><strong>interpretarea</strong> rezultatelor: comparația dintre valorile teoretice și cele obținute prin simulare și răspunsurile la întrebările de tip „explicați” / „comentați” din enunț;</li>
+<li>precizări privind pachetele software folosite și sursele de inspirație;</li>
+<li>dificultățile întâmpinate, problemele rămase deschise și concluziile;</li>
+<li>o secțiune <strong>„Utilizarea instrumentelor AI”</strong> în care precizați dacă ați folosit instrumente de inteligență artificială (ChatGPT, Claude, Copilot etc.), pentru ce anume (redactare, cod, verificarea calculelor etc.) și cum ați verificat corectitudinea rezultatelor obținute cu ajutorul lor.</li>
+</ul>
+<p>Documentația se dorește o prezentare completă a proiectului, astfel încât evaluarea acestuia să poată fi făcută ușor, și nu o documentație uzuală pentru un produs software. Recomandăm redactarea ei direct în <em>Quarto</em> (fișier <code>.qmd</code> randat în HTML sau PDF), care permite combinarea textului matematic cu codul <code>R</code> și rezultatele lui.</p></li>
+<li><p>Toate simulările trebuie să fie <strong>reproductibile</strong>: fixați generatorul de numere aleatoare cu <code>set.seed()</code>, iar codul trimis trebuie să ruleze fără erori și să producă rezultatele din documentație.</p></li>
+<li><p>Proiectul se <strong>susține oral</strong> (10–15 minute pentru fiecare echipă), într-o ședință care va fi anunțată. Fiecare membru al echipei trebuie să poată explica orice parte a proiectului: o demonstrație, un calcul, o linie de cod sau o interpretare. Punctajul individual poate fi ajustat în funcție de susținere; un rezultat pe care niciun membru al echipei nu îl poate explica nu se punctează.</p></li>
+<li><p>Instrumentele AI pot fi folosite ca ajutor (de exemplu pentru documentare sau pentru depanarea codului), dar responsabilitatea pentru corectitudinea și înțelegerea rezolvărilor aparține echipei. Utilizarea nedeclarată a acestor instrumente sau imposibilitatea de a explica la susținere rezolvările prezentate atrage depunctarea.</p></li>
+<li><p>Punctajul proiectului este de <strong>30 de puncte</strong> (30% din nota finală): Problema 1 — 7p, Problema 2 — 7p, Problema 3 — 6p, Problema 4 — 7p, documentația (claritate, structură, calitatea graficelor și a interpretărilor) — 3p.</p></li>
+<li><p><strong>Bonus.</strong> O aplicație <em>Shiny</em> (<a href="https://shiny.posit.co/r/getstarted/shiny-basics/lesson1/">Shiny - Welcome to Shiny</a>) care permite explorarea interactivă a uneia sau mai multor probleme (de exemplu alegerea parametrilor claselor și a volumului de antrenare la Problemele 1–2, a numărului de clustere <span class="math inline">\(k\)</span> la Problema 3 sau vizualizarea pas cu pas a iterațiilor algoritmilor <span class="math inline">\(k\)</span>-means și EM, cu actualizarea automată a graficelor) poate aduce un bonus de până la <strong>5p</strong>, fără însă ca punctajul total de seminar/laborator (activitate + proiect) să depășească <strong>50p</strong>.</p></li>
+<li><p>Orice informație care nu este precizată explicit în enunț este lăsată la latitudinea voastră (de exemplu numărul de repetări ale unei simulări), dar orice ipoteză suplimentară folosită trebuie precizată în documentație.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<section id="subiecte" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="subiecte">Subiecte</h2>
+<p>Proiectul urmărește fundamentele probabiliste ale unor algoritmi simpli de <strong>învățare automată</strong> — clasificatorul Bayes, clasificatorii <em>Naive Bayes</em>, algoritmul <span class="math inline">\(k\)</span>-means și algoritmul EM —, deduși din formula lui Bayes, independența condiționată și metoda verosimilității maxime, și studiați prin <strong>simulare</strong>. Fiecare problemă are o parte teoretică (deducerea algoritmului, calcule exacte) și o parte de simulare în <code>R</code>. Algoritmii se implementează <strong>de la zero</strong>, folosind doar funcțiile de bază din <code>R</code> (<code>rnorm</code>, <code>runif</code>, <code>sample</code>, <code>dnorm</code> etc.); nu folosiți pachete de învățare automată (de exemplu <code>e1071</code>, <code>naivebayes</code>, <code>mclust</code>) sau funcția <code>kmeans</code>, decât pentru verificarea rezultatelor voastre.</p>
+<div id="exr-p242m-bayes" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problema 1 (Clasificatorul Bayes și Naive Bayes gaussian — 7 puncte)</strong></span> O observație are o etichetă <span class="math inline">\(Y \in \{0, 1\}\)</span> (de exemplu „tranzacție legitimă” / „fraudă”), cu <span class="math inline">\(\mathbb{P}(Y = 1) = \pi\)</span>, și un vector de caracteristici <span class="math inline">\(X \in \mathbb{R}^d\)</span>. Un <em>clasificator</em> este o funcție <span class="math inline">\(h: \mathbb{R}^d \to \{0,1\}\)</span>, iar riscul lui este probabilitatea de eroare <span class="math inline">\(\mathbb{P}(h(X) \ne Y)\)</span>.</p>
+<div class="ol-1p">
+<ol type="a">
+<li><p>(1.5p) Fie <span class="math inline">\(\eta(x) = \mathbb{P}(Y = 1 \mid X = x)\)</span>. Arătați că <span class="math inline">\(\mathbb{P}(h(X) \ne Y \mid X = x) = \eta(x)\,1_{\{h(x) = 0\}} + (1 - \eta(x))\,1_{\{h(x) = 1\}}\)</span> și deduceți că eroarea este minimă pentru <em>clasificatorul Bayes</em> <span class="math inline">\(h^*(x) = 1\)</span> dacă <span class="math inline">\(\eta(x) &gt; \frac12\)</span> și <span class="math inline">\(0\)</span> altfel. Exprimați <span class="math inline">\(\eta(x)\)</span>, cu formula lui Bayes, în funcție de <span class="math inline">\(\pi\)</span> și de densitățile condiționate <span class="math inline">\(f_0, f_1\)</span> ale lui <span class="math inline">\(X\)</span> dată fiind clasa.</p></li>
+<li><p>(1.5p) Cazul <span class="math inline">\(d = 1\)</span>, <span class="math inline">\(X \mid Y = k \sim \mathcal{N}(\mu_k, \sigma^2)\)</span>, cu <span class="math inline">\(\mu_0 &lt; \mu_1\)</span>. Arătați că <span class="math inline">\(h^*\)</span> este un clasificator cu prag, <span class="math inline">\(h^*(x) = 1_{\{x &gt; x^*\}}\)</span>, determinați pragul <span class="math inline">\(x^*\)</span> și exprimați eroarea clasificatorului Bayes cu ajutorul funcției <span class="math inline">\(\Phi\)</span>. Calculați pentru <span class="math inline">\(\pi = 0.4\)</span>, <span class="math inline">\(\mu_0 = 0\)</span>, <span class="math inline">\(\mu_1 = 2\)</span>, <span class="math inline">\(\sigma = 1\)</span> și comparați cu eroarea pragului „naiv” <span class="math inline">\(x = 1\)</span>.</p></li>
+<li><p>(1.5p) <em>Naive Bayes gaussian.</em> Pentru <span class="math inline">\(d\)</span> caracteristici, presupunem că, dată fiind clasa, caracteristicile sunt <strong>independente</strong>, <span class="math inline">\(X_j \mid Y = k \sim \mathcal{N}(\mu_{kj}, \sigma_j^2)\)</span> (varianțele nu depind de clasă). Arătați că <span class="math display">\[
+\eta(x) = \frac{1}{1 + e^{-(\beta_0 + \beta_1x_1 + \dots + \beta_dx_d)}}
+\]</span> și determinați coeficienții <span class="math inline">\(\beta_0, \dots, \beta_d\)</span> (aceasta este forma modelului de <em>regresie logistică</em>). Pe baza unui eșantion de antrenare <span class="math inline">\((x_i, y_i)\)</span>, <span class="math inline">\(i = 1, \dots, n\)</span>, determinați estimatorii de verosimilitate maximă ai parametrilor <span class="math inline">\(\pi\)</span>, <span class="math inline">\(\mu_{kj}\)</span> și <span class="math inline">\(\sigma_j^2\)</span>.</p></li>
+<li><p>(2.5p) În <code>R</code>:</p>
+<ul>
+<li>pentru modelul de la b), simulați un eșantion de test de <span class="math inline">\(10^5\)</span> observații și estimați erorile clasificatorului Bayes și ale pragului naiv; comparați cu valorile teoretice;</li>
+<li>implementați clasificatorul Naive Bayes gaussian (antrenare: estimatorii de la c); predicție: regula Bayes cu parametrii estimați) și, pentru <span class="math inline">\(d = 5\)</span>, <span class="math inline">\(\pi = 0.5\)</span>, <span class="math inline">\(\mu_{0j} = 0\)</span>, <span class="math inline">\(\mu_{1j} = 0.6\)</span>, <span class="math inline">\(\sigma_j = 1\)</span>, reprezentați grafic eroarea pe un eșantion mare de test în funcție de volumul <span class="math inline">\(n \in \{10, 20, 50, 100, 500, 2000\}\)</span> al eșantionului de antrenare (medie peste cel puțin <span class="math inline">\(200\)</span> de repetări), împreună cu eroarea clasificatorului Bayes;</li>
+<li><em>când ipoteza „naivă” este falsă:</em> pentru <span class="math inline">\(d = 2\)</span>, <span class="math inline">\(\pi = 0.5\)</span>, <span class="math inline">\(X \mid Y = k \sim \mathcal{N}_2(\mu_k, \Sigma)\)</span>, cu <span class="math inline">\(\mu_0 = (0, 0)\)</span>, <span class="math inline">\(\mu_1 = (1, 0)\)</span> și <span class="math inline">\(\Sigma\)</span> având varianțele <span class="math inline">\(1\)</span> și corelația <span class="math inline">\(\rho = 0.8\)</span>, comparați prin simulare eroarea clasificatorului Naive Bayes cu eroarea clasificatorului Bayes (care folosește corelația; <em>indicație:</em> <span class="math inline">\(\ln\frac{f_1(x)}{f_0(x)} = (\mu_1 - \mu_0)^\top\Sigma^{-1}x - \frac12(\mu_1^\top\Sigma^{-1}\mu_1 - \mu_0^\top\Sigma^{-1}\mu_0)\)</span>). Reprezentați grafic datele și cele două frontiere de decizie. De ce este utilă a doua caracteristică, deși are aceeași repartiție în ambele clase?</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div id="exr-p242m-spam" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problema 2 (Naive Bayes pentru filtrarea mesajelor nedorite — 7 puncte)</strong></span> Un mesaj este reprezentat prin vectorul <span class="math inline">\(x = (x_1, \dots, x_V) \in \{0,1\}^V\)</span>, unde <span class="math inline">\(x_j = 1\)</span> dacă al <span class="math inline">\(j\)</span>-lea cuvânt dintr-un vocabular de <span class="math inline">\(V\)</span> cuvinte apare în mesaj. Clasa este <span class="math inline">\(Y \in \{\text{spam}, \text{ham}\}\)</span>. Modelul <em>Bernoulli Naive Bayes</em> presupune că, dată fiind clasa <span class="math inline">\(k\)</span>, indicatorii <span class="math inline">\(x_j\)</span> sunt independenți, cu <span class="math inline">\(\mathbb{P}(x_j = 1 \mid Y = k) = \theta_{kj}\)</span>.</p>
+<div class="ol-1p">
+<ol type="a">
+<li><p>(1p) Scrieți <span class="math inline">\(\mathbb{P}(Y = \text{spam} \mid x)\)</span> și arătați că regula Bayes revine la compararea cu <span class="math inline">\(0\)</span> a unei funcții <strong>liniare</strong> de <span class="math inline">\(x_1, \dots, x_V\)</span> (scrieți coeficienții). De ce se lucrează în practică cu logaritmi?</p></li>
+<li><p>(1.5p) Pe baza a <span class="math inline">\(n_k\)</span> mesaje de antrenare din clasa <span class="math inline">\(k\)</span>, în care cuvântul <span class="math inline">\(j\)</span> apare în <span class="math inline">\(c_{kj}\)</span> mesaje, determinați estimatorul de verosimilitate maximă al lui <span class="math inline">\(\theta_{kj}\)</span>. Ce se întâmplă cu clasificatorul dacă un cuvânt nu a apărut niciodată într-un mesaj spam din eșantionul de antrenare, dar apare într-un mesaj nou? Pentru a evita această problemă se folosește <em>netezirea Laplace</em>, <span class="math inline">\(\hat\theta^{L}_{kj} = \frac{c_{kj} + 1}{n_k + 2}\)</span>. Calculați deplasarea, varianța și eroarea pătratică medie a acestui estimator și comparați-le cu cele ale estimatorului de verosimilitate maximă. Pentru ce valori ale lui <span class="math inline">\(\theta\)</span> este estimatorul Laplace mai bun, pentru <span class="math inline">\(n_k = 10\)</span>?</p></li>
+<li><p>(1.5p) <em>Exemplu de calcul.</em> Vocabularul are patru cuvinte: „gratuit”, „ofertă”, „curs”, „proiect”. Mesajele de antrenare (mulțimea cuvintelor fiecăruia) sunt: spam — {gratuit, ofertă}, {gratuit}, {ofertă, curs}; ham — {curs, proiect}, {proiect}, {curs, gratuit}. Calculați, cu și fără netezire Laplace, probabilitatea ca mesajul nou {gratuit, proiect} să fie spam (luați <span class="math inline">\(\mathbb{P}(\text{spam})\)</span> egal cu proporția mesajelor spam din antrenare). Comentați.</p></li>
+<li><p>(1p) <em>Varianta multinomială.</em> Un mesaj este acum o succesiune de <span class="math inline">\(L\)</span> cuvinte, fiecare ales independent din vocabular, cu probabilitățile <span class="math inline">\(\phi_{k1}, \dots, \phi_{kV}\)</span> (<span class="math inline">\(\sum_j\phi_{kj} = 1\)</span>) în clasa <span class="math inline">\(k\)</span>. Scrieți verosimilitatea unui mesaj în funcție de numerele de apariții <span class="math inline">\(m_1, \dots, m_V\)</span> ale cuvintelor și arătați (cu multiplicatori Lagrange) că estimatorul de verosimilitate maximă al lui <span class="math inline">\(\phi_{kj}\)</span> este proporția aparițiilor cuvântului <span class="math inline">\(j\)</span> în toate mesajele de antrenare din clasa <span class="math inline">\(k\)</span>.</p></li>
+<li><p>(2p) În <code>R</code>, pentru un vocabular de <span class="math inline">\(V = 40\)</span> de cuvinte, cu <span class="math inline">\(\mathbb{P}(\text{spam}) = 0.3\)</span> și</p>
+<ul>
+<li>cuvintele <span class="math inline">\(1\)</span>–<span class="math inline">\(10\)</span>: <span class="math inline">\(\theta_{\text{spam},j} = 0.3\)</span>, <span class="math inline">\(\theta_{\text{ham},j} = 0.05\)</span>;</li>
+<li>cuvintele <span class="math inline">\(11\)</span>–<span class="math inline">\(20\)</span>: <span class="math inline">\(\theta_{\text{spam},j} = 0.05\)</span>, <span class="math inline">\(\theta_{\text{ham},j} = 0.3\)</span>;</li>
+<li>cuvintele <span class="math inline">\(21\)</span>–<span class="math inline">\(40\)</span>: <span class="math inline">\(\theta_{\text{spam},j} = \theta_{\text{ham},j} = 0.1\)</span>,</li>
+</ul>
+<p>scrieți o funcție care generează mesaje din acest model și implementați clasificatorul Bernoulli Naive Bayes (antrenare cu și fără netezire Laplace, predicție lucrând cu logaritmi). Estimați prin simulare eroarea clasificatorului Bayes (cu parametrii adevărați) și eroarea clasificatorului antrenat, în funcție de numărul <span class="math inline">\(n \in \{10, 20, 50, 200, 1000\}\)</span> de mesaje de antrenare, cu și fără netezire. Cum ați trata, fără netezire, probabilitățile egale cu <span class="math inline">\(0\)</span>? Comentați rezultatele. Câte dintre cuvintele <span class="math inline">\(21\)</span>–<span class="math inline">\(40\)</span> primesc coeficienți apropiați de <span class="math inline">\(0\)</span> după antrenare, pentru <span class="math inline">\(n = 1000\)</span>?</p></li>
+</ol>
+</div>
+</div>
+<div id="exr-p242m-kmeans" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problema 3 (Clusterizare: algoritmul <span class="math inline">\(k\)</span>-means — 6 puncte)</strong></span> Datele <span class="math inline">\(x_1, \dots, x_n \in \mathbb{R}^d\)</span> nu au etichete. Algoritmul <span class="math inline">\(k\)</span>-means caută <span class="math inline">\(k\)</span> centre <span class="math inline">\(c_1, \dots, c_k\)</span> și o împărțire a datelor în <span class="math inline">\(k\)</span> grupuri care minimizează <span class="math display">\[
+J = \sum_{i=1}^n \|x_i - c_{g(i)}\|^2, \qquad g(i) \in \{1, \dots, k\} = \text{grupul observației } i .
+\]</span> Algoritmul lui Lloyd alternează doi pași: (A) fiecare observație este atribuită celui mai apropiat centru; (C) fiecare centru este înlocuit cu media observațiilor din grupul lui.</p>
+<div class="ol-1p">
+<ol type="a">
+<li><p>(1.5p) Arătați că, pentru un grup fixat de puncte <span class="math inline">\(x_1, \dots, x_m\)</span>, funcția <span class="math inline">\(c \mapsto \sum_{i=1}^m\|x_i - c\|^2\)</span> este minimă pentru <span class="math inline">\(c = \bar x\)</span> (<em>indicație:</em> descompuneți <span class="math inline">\(x_i - c = (x_i - \bar x) + (\bar x - c)\)</span>, ca în descompunerea sumei pătratelor din Cursul 8). Deduceți că niciunul dintre pașii (A) și (C) nu mărește <span class="math inline">\(J\)</span> și că algoritmul se oprește după un număr finit de iterații. Garantează aceasta găsirea minimului global?</p></li>
+<li><p>(1.5p) Considerăm „varianta populațională” pentru datele dintr-un amestec simetric de două normale: <span class="math inline">\(X = \mu + Z\)</span> cu probabilitatea <span class="math inline">\(\frac12\)</span> și <span class="math inline">\(X = -\mu + Z\)</span> cu probabilitatea <span class="math inline">\(\frac12\)</span>, <span class="math inline">\(Z \sim \mathcal{N}(0,1)\)</span>, <span class="math inline">\(\mu &gt; 0\)</span>. Pentru centrele simetrice <span class="math inline">\(\pm c\)</span>, frontiera dintre grupuri este <span class="math inline">\(0\)</span>, iar centrul grupului din dreapta este <span class="math inline">\(c = \mathbb{E}[X \mid X &gt; 0]\)</span>. Arătați că <span class="math display">\[
+c = 2\varphi(\mu) + \mu\big(2\Phi(\mu) - 1\big),
+\]</span> unde <span class="math inline">\(\varphi\)</span> și <span class="math inline">\(\Phi\)</span> sunt densitatea și funcția de repartiție a lui <span class="math inline">\(\mathcal{N}(0,1)\)</span>. Calculați <span class="math inline">\(c\)</span> pentru <span class="math inline">\(\mu = 1\)</span> și <span class="math inline">\(\mu = 2\)</span> și comparați cu <span class="math inline">\(\mu\)</span>. Ce proporție dintre observații este atribuită greșit (față de componenta din care provine)?</p></li>
+<li><p>(3p) În <code>R</code>:</p>
+<ul>
+<li>implementați algoritmul lui Lloyd (cu inițializare prin <span class="math inline">\(k\)</span> observații alese la întâmplare) și verificați numeric, pe un exemplu, că <span class="math inline">\(J\)</span> nu crește de la o iterație la alta;</li>
+<li>simulați <span class="math inline">\(n = 1000\)</span> de puncte în plan din cinci grupuri gaussiene (alegeți centrele și dispersiile, precizându-le în documentație), aplicați algoritmul pentru <span class="math inline">\(k = 5\)</span> cu <span class="math inline">\(20\)</span> de inițializări diferite și comparați valorile finale ale lui <span class="math inline">\(J\)</span>; reprezentați grafic cea mai bună și cea mai slabă soluție găsită; estimați proporția inițializărilor care duc la un minim local;</li>
+<li>reprezentați <span class="math inline">\(\min J\)</span> în funcție de <span class="math inline">\(k = 1, \dots, 8\)</span> (metoda „cotului”) și comentați alegerea lui <span class="math inline">\(k\)</span>;</li>
+<li>verificați prin simulare rezultatul de la b) pentru <span class="math inline">\(\mu = 1\)</span> (de exemplu <span class="math inline">\(n = 10^5\)</span> de puncte, <span class="math inline">\(k = 2\)</span>);</li>
+<li>construiți un exemplu (precizați-l) în care <span class="math inline">\(k\)</span>-means separă greșit două grupuri vizibile cu ochiul liber, de exemplu grupuri cu dispersii sau dimensiuni foarte diferite, și explicați de ce.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+<div id="exr-p242m-em" class="theorem exercise">
+<p><span class="theorem-title"><strong>Problema 4 (Amestecuri de normale și algoritmul EM — 7 puncte)</strong></span> O variabilă <span class="math inline">\(X\)</span> are o <em>repartiție amestec</em> de două normale dacă se generează astfel: se alege o componentă <span class="math inline">\(Z \in \{1, 2\}\)</span>, cu <span class="math inline">\(\mathbb{P}(Z = 1) = w\)</span>, apoi <span class="math inline">\(X \mid Z = 1 \sim \mathcal{N}(\mu_1, \sigma_1^2)\)</span>, <span class="math inline">\(X \mid Z = 2 \sim \mathcal{N}(\mu_2, \sigma_2^2)\)</span>. Componenta <span class="math inline">\(Z\)</span> nu este observată.</p>
+<div class="ol-1p">
+<ol type="a">
+<li><p>(1.5p) Determinați densitatea lui <span class="math inline">\(X\)</span> și, folosind formulele mediei totale și varianței totale, arătați că <span class="math display">\[
+\mathbb{E}[X] = w\mu_1 + (1-w)\mu_2, \qquad \mathrm{Var}(X) = w\sigma_1^2 + (1-w)\sigma_2^2 + w(1-w)(\mu_1 - \mu_2)^2 .
+\]</span> Descrieți un algoritm de simulare a lui <span class="math inline">\(X\)</span>.</p></li>
+<li><p>(1p) Arătați că funcția de verosimilitate a unui eșantion <span class="math inline">\(x_1, \dots, x_n\)</span> (cu cel puțin două valori distincte) este <strong>nemărginită</strong>: luând <span class="math inline">\(\mu_1 = x_1\)</span> și <span class="math inline">\(\sigma_1 \to 0\)</span>, ea tinde la <span class="math inline">\(+\infty\)</span>. Ce înseamnă acest lucru pentru estimarea de verosimilitate maximă?</p></li>
+<li><p>(2p) <em>Algoritmul EM.</em> Pornind de la valori inițiale ale parametrilor <span class="math inline">\(\vartheta = (w, \mu_1, \mu_2, \sigma_1, \sigma_2)\)</span>, algoritmul repetă doi pași:</p>
+<ul>
+<li><strong>(E)</strong> calculează, pentru fiecare <span class="math inline">\(i\)</span>, probabilitatea <span class="math inline">\(\gamma_i = \mathbb{P}(Z_i = 1 \mid X_i = x_i)\)</span> cu parametrii curenți — deduceți formula lui <span class="math inline">\(\gamma_i\)</span> din formula lui Bayes;</li>
+<li><strong>(M)</strong> actualizează parametrii maximizând <span class="math inline">\(\sum_{i}\big[\gamma_i\ln\big(w\,\varphi_{\mu_1,\sigma_1}(x_i)\big) + (1-\gamma_i)\ln\big((1-w)\,\varphi_{\mu_2,\sigma_2}(x_i)\big)\big]\)</span> (verosimilitatea „completă”, în care indicatorul necunoscut al componentei este înlocuit de <span class="math inline">\(\gamma_i\)</span>); arătați că rezultă <span class="math display">\[
+w = \frac1n\sum_i\gamma_i, \quad \mu_1 = \frac{\sum_i\gamma_ix_i}{\sum_i\gamma_i}, \quad \sigma_1^2 = \frac{\sum_i\gamma_i(x_i - \mu_1)^2}{\sum_i\gamma_i},
+\]</span> și formulele analoage, cu ponderile <span class="math inline">\(1 - \gamma_i\)</span>, pentru componenta a doua.</li>
+</ul>
+<p>Comparați pașii algoritmului EM cu pașii algoritmului <span class="math inline">\(k\)</span>-means din <a href="#exr-p242m-kmeans" class="quarto-xref">Problema&nbsp;3</a> (pentru <span class="math inline">\(d = 1\)</span>, <span class="math inline">\(k = 2\)</span>). Ce diferă?</p></li>
+<li><p>(2.5p) În <code>R</code>:</p>
+<ul>
+<li>implementați algoritmul EM (cu un criteriu de oprire) și verificați numeric că log-verosimilitatea <span class="math inline">\(\sum_i\ln f_{\vartheta}(x_i)\)</span> nu scade de la o iterație la alta (rezultat cunoscut, care nu trebuie demonstrat);</li>
+<li>simulați eșantioane de volum <span class="math inline">\(n = 200\)</span> și <span class="math inline">\(n = 2000\)</span> din amestecul cu <span class="math inline">\(w = 0.3\)</span>, <span class="math inline">\(\mu_1 = 0\)</span>, <span class="math inline">\(\sigma_1 = 1\)</span>, <span class="math inline">\(\mu_2 = 3\)</span>, <span class="math inline">\(\sigma_2 = 0.5\)</span>; estimați parametrii (pornind din mai multe puncte inițiale) și comparați cu valorile adevărate; verificați formulele de la a) pe eșantionul mare;</li>
+<li>repetați estimarea pe <span class="math inline">\(200\)</span> de eșantioane de volum <span class="math inline">\(n = 200\)</span> și descrieți repartiția estimatorului lui <span class="math inline">\(\mu_2\)</span> (deplasare, varianță, histogramă); ce problemă apare la compararea estimărilor dacă etichetele componentelor se pot inversa și cum o rezolvați?</li>
+<li>aplicați algoritmul pe datele reale <code>faithful$eruptions</code> (durata erupțiilor gheizerului Old Faithful): reprezentați histograma datelor cu densitatea amestecului estimat și cele două componente ponderate, clasificați fiecare erupție („scurtă” / „lungă”) după <span class="math inline">\(\gamma_i\)</span> și comparați cu rezultatul algoritmului <span class="math inline">\(k\)</span>-means pentru <span class="math inline">\(k = 2\)</span>.</li>
+</ul></li>
+</ol>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Buton „Înapoi sus”: apare după ce pagina a fost derulată -->
+
+<button id="curs-to-top" type="button" aria-label="Înapoi la începutul paginii" title="Înapoi sus">
+
+  <i class="bi bi-arrow-up"></i>
+
+</button>
+
+<script>
+
+(function () {
+
+  var btn = document.getElementById('curs-to-top');
+
+  if (!btn) return;
+
+  var toggle = function () {
+
+    btn.classList.toggle('visible', window.scrollY > 400);
+
+  };
+
+  window.addEventListener('scroll', toggle, { passive: true });
+
+  toggle();
+
+  btn.addEventListener('click', function () {
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    btn.blur();
+
+  });
+
+})();
+
+</script>
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiat!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiat!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>© Copyright 2026, <a href="https://alexamarioarei.github.io/">Alexandru Amărioarei</a></p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Această pagină a fost creată în <a href="https://quarto.org/">Quarto</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

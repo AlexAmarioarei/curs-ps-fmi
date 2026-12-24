@@ -199,10 +199,8 @@ window.MathJax = { tex: { macros: {
 <link rel="stylesheet" href="../../../css/site_style.css">
 <meta property="og:title" content="Probabilități și Statistică 2026-2027">
 <meta property="og:description" content="">
-<meta property="og:image" content="https://AlexAmarioarei.github.io/curs-ps-fmi/Introducere_Tidyverse/Part_II/Chapter10/Examples_files/figure-html/fig-ggplot-p2-c10-fig1-1.png">
+<meta property="og:image" content="Examples_files/figure-html/fig-ggplot-p2-c10-fig1-1.png">
 <meta property="og:site_name" content="Probabilități și Statistică 2026-2027">
-<meta property="og:image:height" content="960">
-<meta property="og:image:width" content="1344">
 </head>
 
 <body class="nav-sidebar floating nav-fixed quarto-light">
@@ -325,11 +323,20 @@ window.MathJax = { tex: { macros: {
   </li>  
     </ul>
   </li>
-  <li class="nav-item">
-    <a class="nav-link" href="../../../proiect/proiect.html"> <i class="bi bi-gear" role="img">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-proiect-de-laborator" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+      <i class="bi bi-gear" role="img">
 </i> 
-<span class="menu-text">Proiect de laborator</span></a>
+ <span class="menu-text">Proiect de laborator</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-proiect-de-laborator">    
+        <li>
+    <a class="dropdown-item" href="../../../proiect/proiect_242_ml.html"><i class="bi bi-gear" role="img">
+</i> 
+ <span class="dropdown-text">Proiect grupa 242</span></a>
   </li>  
+    </ul>
+  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
@@ -368,6 +375,9 @@ window.MathJax = { tex: { macros: {
         </a>
     </div>
   </nav>
+  <div id="quarto-announcement" data-announcement-id="57e298fc4fd367705443765075a29e95" class="alert alert-info hidden"><i class="bi bi-calendar-check quarto-announcement-icon"></i><div class="quarto-announcement-content">
+<p><strong>Noutăți!</strong> A fost adăugat <a href="../../../proiect/proiect_242_ml.html">proiectul de laborator</a> pentru grupa 242.</p>
+</div><i class="bi bi-x-lg quarto-announcement-action"></i></div>
 </header>
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
@@ -797,7 +807,7 @@ Figura&nbsp;2: Evoluția speranței de viață în Europa după anul 1900.
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/AlexAmarioarei\.github\.io\/curs-ps-fmi\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
